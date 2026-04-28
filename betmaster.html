@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BetMaster Pro — 专业博彩攻略平台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root{
+  --gold:#D4AF37;--gold-light:#F5E6A3;--gold-dark:#9A7D0A;--gold-dim:rgba(212,175,55,.15);--gold-glow:rgba(212,175,55,.35);
+  --bg:#080808;--bg2:#111;--bg3:#181818;--bg4:#222;--bg5:#2a2a2a;
+  --txt:#F0F0F0;--txt2:#AAAAAA;--txt3:#666;
+  --red:#C0392B;--green:#27AE60;--blue:#2980B9;
+  --border:rgba(212,175,55,.18);--border2:rgba(212,175,55,.4);
+  --fd:'Playfair Display',serif;--fb:'Lato',sans-serif;
+  --r:8px;--rl:16px;--rx:24px;
+  --sh:0 4px 24px rgba(0,0,0,.6);--sh-gold:0 0 20px rgba(212,175,55,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+a{color:var(--gold);text-decoration:none}
+h1,h2,h3,h4,h5{font-family:var(--fd)}
+img{max-width:100%}
+input,textarea,select{font-family:var(--fb)}
+button{cursor:pointer;font-family:var(--fb)}
+.hidden{display:none!important}
+.page{display:none}
+.page.active{display:block}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:3px}
+
+/* GOLD TEXT */
+.gold{color:var(--gold)}
+.gold-gradient{background:linear-gradient(135deg,#D4AF37,#F5E6A3,#9A7D0A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:var(--r);border:none;font-size:14px;font-weight:700;transition:all .25s;letter-spacing:.5px}
+.btn-primary{background:linear-gradient(135deg,#D4AF37,#9A7D0A);color:#000;box-shadow:var(--sh-gold)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 28px var(--gold-glow)}
+.btn-outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn-outline:hover{background:var(--gold-dim)}
+.btn-ghost{background:transparent;color:var(--txt2);border:1px solid var(--border)}
+.btn-ghost:hover{color:var(--txt);border-color:var(--border2)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-danger:hover{background:#a93226}
+.btn-sm{padding:6px 14px;font-size:13px}
+.btn-xs{padding:4px 10px;font-size:12px}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#219a52}
+
+/* CARDS */
+.card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rl);padding:24px;transition:all .3s}
+.card:hover{border-color:var(--border2);box-shadow:var(--sh-gold)}
+.card-glow{box-shadow:var(--sh-gold)}
+
+/* BADGES */
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.5px}
+.badge-gold{background:var(--gold-dim);color:var(--gold);border:1px solid var(--border)}
+.badge-green{background:rgba(39,174,96,.15);color:var(--green)}
+.badge-red{background:rgba(192,57,43,.15);color:var(--red)}
+.badge-gray{background:rgba(255,255,255,.06);color:var(--txt2)}
+
+/* TABLES */
+.table-wrap{overflow-x:auto}
+table.data-table{width:100%;border-collapse:collapse;font-size:14px}
+table.data-table th{background:var(--bg4);color:var(--gold);padding:12px 16px;text-align:left;font-weight:700;border-bottom:2px solid var(--border2);white-space:nowrap}
+table.data-table td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--txt2);vertical-align:middle}
+table.data-table tr:hover td{background:var(--bg4);color:var(--txt)}
+table.data-table td strong{color:var(--txt)}
+
+/* FORMS */
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:13px;color:var(--txt2);margin-bottom:7px;font-weight:700;letter-spacing:.3px}
+.form-control{width:100%;padding:10px 14px;background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);color:var(--txt);font-size:14px;transition:border-color .2s}
+.form-control:focus{outline:none;border-color:var(--gold)}
+.form-control::placeholder{color:var(--txt3)}
+select.form-control option{background:var(--bg4)}
+textarea.form-control{resize:vertical;min-height:120px}
+
+/* ─── HEADER / NAV ─── */
+#site-header{position:sticky;top:0;z-index:100;background:rgba(8,8,8,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.header-inner{max-width:1280px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:24px}
+.logo{font-family:var(--fd);font-size:22px;font-weight:900;background:linear-gradient(135deg,#D4AF37,#F5E6A3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap}
+.logo span{font-size:11px;display:block;-webkit-text-fill-color:var(--txt3);color:var(--txt3);font-family:var(--fb);font-weight:400;letter-spacing:2px;text-transform:uppercase;margin-top:-4px}
+.main-nav{display:flex;gap:4px;flex:1}
+.nav-link{padding:8px 14px;border-radius:var(--r);font-size:14px;color:var(--txt2);font-weight:700;transition:all .2s;letter-spacing:.3px;white-space:nowrap}
+.nav-link:hover,.nav-link.active{color:var(--gold);background:var(--gold-dim)}
+.header-actions{display:flex;gap:10px;align-items:center;margin-left:auto}
+.age-badge{font-size:11px;background:var(--red);color:#fff;padding:3px 8px;border-radius:4px;font-weight:700}
+#mobile-menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--txt2);padding:6px 10px;border-radius:var(--r);font-size:18px}
+#mobile-nav{display:none;background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 24px}
+#mobile-nav .nav-link{display:block;margin:4px 0}
+
+/* ─── HERO ─── */
+.hero{position:relative;padding:80px 24px 100px;text-align:center;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(212,175,55,.12),transparent),radial-gradient(ellipse 50% 50% at 80% 20%,rgba(192,57,43,.08),transparent);pointer-events:none}
+.hero-diamonds{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-diamonds::before,.hero-diamonds::after{content:'◆';position:absolute;font-size:200px;color:rgba(212,175,55,.03);font-family:var(--fd)}
+.hero-diamonds::before{top:-40px;left:-60px;transform:rotate(-15deg)}
+.hero-diamonds::after{bottom:-60px;right:-60px;transform:rotate(20deg)}
+.hero-tag{display:inline-block;padding:5px 16px;border:1px solid var(--border2);border-radius:20px;font-size:12px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-size:clamp(32px,5vw,64px);font-weight:900;line-height:1.15;margin-bottom:20px}
+.hero p{font-size:clamp(14px,2vw,18px);color:var(--txt2);max-width:600px;margin:0 auto 36px;line-height:1.7}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:56px;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat .num{font-family:var(--fd);font-size:32px;font-weight:700;color:var(--gold)}
+.hero-stat .lbl{font-size:12px;color:var(--txt3);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+/* ─── SECTION LAYOUT ─── */
+.section{padding:60px 0}
+.container{max-width:1280px;margin:0 auto;padding:0 24px}
+.section-header{margin-bottom:36px}
+.section-header h2{font-size:clamp(22px,3vw,32px);margin-bottom:8px}
+.section-header p{color:var(--txt2);font-size:15px}
+.section-divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:20px 0}
+
+/* ─── AD SLOTS ─── */
+.ad-slot{background:linear-gradient(135deg,var(--bg3),var(--bg4));border:1px dashed var(--border2);border-radius:var(--r);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;overflow:hidden;position:relative}
+.ad-slot:hover{border-color:var(--gold);box-shadow:var(--sh-gold)}
+.ad-slot-inner{text-align:center;padding:16px}
+.ad-slot-inner .ad-label{font-size:10px;color:var(--txt3);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.ad-slot-inner .ad-title{font-size:14px;color:var(--txt2);font-weight:700}
+.ad-slot-inner .ad-cta{margin-top:10px;font-size:12px;color:var(--gold);font-weight:700}
+.ad-slot-728{width:100%;max-width:728px;height:90px;margin:0 auto}
+.ad-slot-970{width:100%;height:90px}
+.ad-slot-300x250{width:300px;height:250px}
+.ad-slot-300x600{width:300px;height:600px}
+.ad-slot-970x250{width:100%;height:250px}
+.ad-slot img{width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+.ad-sponsor-tag{position:absolute;top:4px;right:6px;font-size:10px;color:var(--txt3);letter-spacing:1px}
+
+/* ─── CHANNEL CARDS ─── */
+.channels-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.channel-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rx);padding:28px 24px;cursor:pointer;transition:all .35s;position:relative;overflow:hidden}
+.channel-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold-dim),transparent);opacity:0;transition:opacity .35s}
+.channel-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:var(--sh-gold)}
+.channel-card:hover::before{opacity:1}
+.channel-card .ch-icon{font-size:40px;margin-bottom:16px;display:block}
+.channel-card .ch-title{font-family:var(--fd);font-size:20px;font-weight:700;margin-bottom:8px}
+.channel-card .ch-desc{font-size:13px;color:var(--txt2);line-height:1.6}
+.channel-card .ch-arrow{position:absolute;bottom:20px;right:20px;color:var(--gold);font-size:18px;opacity:0;transition:all .3s}
+.channel-card:hover .ch-arrow{opacity:1;right:16px}
+.channel-card-bj{border-color:rgba(212,175,55,.25)}
+.channel-card-slots{border-color:rgba(192,57,43,.2)}
+.channel-card-bac{border-color:rgba(41,128,185,.2)}
+.channel-card-tex{border-color:rgba(39,174,96,.2)}
+
+/* ─── ARTICLE CARDS ─── */
+.articles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.article-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;transition:all .3s;cursor:pointer}
+.article-card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:var(--sh)}
+.article-card .ac-thumb{height:160px;background:linear-gradient(135deg,var(--bg4),var(--bg5));display:flex;align-items:center;justify-content:center;font-size:48px}
+.article-card .ac-body{padding:18px}
+.article-card .ac-channel{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;font-weight:700}
+.article-card .ac-title{font-family:var(--fd);font-size:16px;margin-bottom:8px;line-height:1.4}
+.article-card .ac-excerpt{font-size:13px;color:var(--txt2);line-height:1.6}
+.article-card .ac-meta{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--border);font-size:12px;color:var(--txt3)}
+
+/* ─── CHANNEL PAGE ─── */
+.channel-hero{padding:48px 0 32px;background:linear-gradient(180deg,rgba(212,175,55,.05),transparent)}
+.channel-hero-inner{display:flex;align-items:center;gap:20px}
+.channel-hero-icon{font-size:56px;line-height:1}
+.channel-hero h1{font-size:clamp(28px,4vw,44px);margin-bottom:8px}
+.channel-hero .subtitle{font-size:15px;color:var(--txt2)}
+.breadcrumb{font-size:13px;color:var(--txt3);margin-bottom:24px;display:flex;align-items:center;gap:8px}
+.breadcrumb a{color:var(--txt2)}
+.breadcrumb a:hover{color:var(--gold)}
+.breadcrumb .sep{color:var(--txt3)}
+
+/* TABS */
+.tabs-nav{display:flex;gap:4px;border-bottom:2px solid var(--border);margin-bottom:28px;overflow-x:auto}
+.tab-btn{padding:10px 20px;background:none;border:none;color:var(--txt2);font-size:14px;font-weight:700;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap;letter-spacing:.3px}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold)}
+.tab-btn:hover{color:var(--txt)}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+
+/* CONTENT LAYOUT */
+.content-with-sidebar{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:start}
+.main-content{}
+.sidebar{}
+
+/* STRATEGY TABLE */
+.strategy-table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}
+.strategy-table th{background:var(--bg4);color:var(--gold);padding:10px 14px;text-align:center;border:1px solid var(--border)}
+.strategy-table td{padding:9px 14px;text-align:center;border:1px solid var(--border);color:var(--txt2)}
+.strategy-table tr:hover td{background:var(--bg4)}
+.s-hit{color:#e67e22}.s-stand{color:var(--green)}.s-double{color:#9b59b6}.s-split{color:var(--blue)}
+
+/* CONTENT PROSE */
+.prose h2{font-size:22px;color:var(--gold);margin:28px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.prose h3{font-size:17px;margin:20px 0 10px;color:var(--txt)}
+.prose p{font-size:14px;color:var(--txt2);line-height:1.8;margin:12px 0}
+.prose ul,.prose ol{padding-left:20px;color:var(--txt2);font-size:14px;line-height:1.8}
+.prose li{margin:6px 0}
+.prose strong{color:var(--txt);font-weight:700}
+.prose .highlight{background:var(--gold-dim);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 var(--r) var(--r) 0;margin:16px 0}
+
+/* TIPS CARDS */
+.tips-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
+.tip-card{background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);padding:16px}
+.tip-card .tip-num{font-family:var(--fd);font-size:28px;color:var(--gold);font-weight:700;opacity:.4;margin-bottom:8px}
+.tip-card p{font-size:13px;color:var(--txt2);line-height:1.6}
+
+/* PLATFORMS */
+.platforms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.platform-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rl);padding:24px;text-align:center;cursor:pointer;transition:all .3s}
+.platform-card:hover{border-color:var(--border2);box-shadow:var(--sh-gold)}
+.platform-card .plat-icon{font-size:40px;margin-bottom:12px}
+.platform-card .plat-name{font-family:var(--fd);font-size:18px;margin-bottom:6px}
+.platform-card .plat-desc{font-size:12px;color:var(--txt2);margin-bottom:14px}
+.platform-card .plat-rating{color:var(--gold);font-size:13px;margin-bottom:14px}
+
+/* ─── FOOTER ─── */
+#site-footer{background:var(--bg2);border-top:1px solid var(--border);padding:48px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo{font-size:18px}
+.footer-brand p{font-size:13px;color:var(--txt3);line-height:1.7;margin-top:12px}
+.footer-col h4{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;font-weight:700}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin:8px 0}
+.footer-col ul li a{font-size:13px;color:var(--txt3);transition:color .2s}
+.footer-col ul li a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--border);padding:20px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap;gap:16px}
+.footer-bottom p{font-size:12px;color:var(--txt3)}
+.rg-notice{background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.25);border-radius:var(--r);padding:14px 20px;text-align:center;font-size:12px;color:#e88;margin-bottom:24px}
+
+/* ─── ADMIN LAYOUT ─── */
+#admin-app{display:none;min-height:100vh}
+#admin-app.active{display:flex;flex-direction:column}
+#admin-login-page{display:flex;align-items:center;justify-content:center;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.08),transparent 60%)}
+.login-box{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--rx);padding:48px;width:400px;max-width:90vw;box-shadow:var(--sh-gold)}
+.login-box .logo{font-size:24px;text-align:center;margin-bottom:8px}
+.login-box .login-sub{text-align:center;font-size:13px;color:var(--txt3);margin-bottom:32px;letter-spacing:1px}
+.login-box .login-error{background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.3);color:#e88;padding:10px;border-radius:var(--r);font-size:13px;text-align:center;margin-bottom:16px}
+
+.admin-shell{display:flex;flex:1;min-height:100vh}
+.admin-sidebar{width:240px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:50}
+.admin-sidebar-logo{padding:20px 24px;border-bottom:1px solid var(--border);font-family:var(--fd);font-size:16px;font-weight:700;color:var(--gold)}
+.admin-sidebar-logo span{display:block;font-size:10px;color:var(--txt3);font-family:var(--fb);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.admin-nav-section{padding:16px 12px 8px}
+.admin-nav-section-title{font-size:10px;color:var(--txt3);letter-spacing:2px;text-transform:uppercase;padding:0 12px;margin-bottom:8px;font-weight:700}
+.admin-nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--r);font-size:14px;color:var(--txt2);cursor:pointer;transition:all .2s;font-weight:600;margin:2px 0}
+.admin-nav-item .nav-icon{font-size:16px;width:20px;text-align:center}
+.admin-nav-item:hover{color:var(--txt);background:var(--bg4)}
+.admin-nav-item.active{color:var(--gold);background:var(--gold-dim)}
+.admin-sidebar-footer{margin-top:auto;padding:16px;border-top:1px solid var(--border)}
+.admin-sidebar-footer .admin-user{font-size:13px;color:var(--txt2);margin-bottom:10px}
+.admin-sidebar-footer .admin-user strong{display:block;color:var(--txt)}
+
+.admin-main{margin-left:240px;flex:1;min-height:100vh;display:flex;flex-direction:column}
+.admin-topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 28px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40}
+.admin-topbar h2{font-size:16px;font-weight:700;color:var(--txt)}
+.admin-topbar-actions{display:flex;gap:10px;align-items:center}
+.admin-content{padding:28px;flex:1}
+
+/* KPI CARDS */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px}
+.kpi-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rl);padding:20px;position:relative;overflow:hidden}
+.kpi-card::after{content:'';position:absolute;top:0;right:0;width:80px;height:80px;border-radius:50%;background:var(--gold-dim);transform:translate(30px,-30px)}
+.kpi-card .kpi-label{font-size:12px;color:var(--txt3);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.kpi-card .kpi-value{font-family:var(--fd);font-size:28px;font-weight:700;color:var(--txt);margin-bottom:6px}
+.kpi-card .kpi-change{font-size:12px;font-weight:700}
+.kpi-card .kpi-change.up{color:var(--green)}
+.kpi-card .kpi-change.down{color:var(--red)}
+.kpi-card .kpi-icon{position:absolute;top:16px;right:16px;font-size:22px;opacity:.6}
+
+/* CHARTS */
+.charts-row{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:28px}
+.chart-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rl);padding:20px}
+.chart-card h3{font-size:15px;margin-bottom:16px;color:var(--txt);font-family:var(--fd)}
+.chart-container{position:relative;height:240px}
+
+/* ADMIN TABLES */
+.admin-table-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden}
+.admin-table-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.admin-table-header h3{font-size:15px;font-weight:700;font-family:var(--fd)}
+.admin-table-filters{display:flex;gap:10px;flex-wrap:wrap}
+
+/* TOGGLE SWITCH */
+.toggle{position:relative;display:inline-block;width:40px;height:22px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:var(--bg5);border-radius:22px;transition:.3s;cursor:pointer}
+.toggle-slider::before{content:'';position:absolute;width:16px;height:16px;left:3px;bottom:3px;background:var(--txt3);border-radius:50%;transition:.3s}
+.toggle input:checked+.toggle-slider{background:var(--gold)}
+.toggle input:checked+.toggle-slider::before{transform:translateX(18px);background:#000}
+
+/* MODAL */
+#modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+#modal-overlay.active{display:flex}
+.modal-box{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--rx);width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.8)}
+.modal-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-header h3{font-family:var(--fd);font-size:18px}
+.modal-close{background:none;border:none;color:var(--txt2);font-size:22px;cursor:pointer;line-height:1;transition:color .2s}
+.modal-close:hover{color:var(--txt)}
+.modal-body{padding:24px}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+
+/* AGE MODAL */
+#age-modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;display:none;align-items:center;justify-content:center;padding:20px}
+#age-modal.active{display:flex}
+.age-box{background:var(--bg3);border:2px solid var(--gold);border-radius:var(--rx);padding:48px;max-width:480px;text-align:center;box-shadow:0 0 60px var(--gold-glow)}
+.age-box .dice-icon{font-size:64px;margin-bottom:20px}
+.age-box h2{font-family:var(--fd);font-size:28px;margin-bottom:12px;color:var(--gold)}
+.age-box p{font-size:14px;color:var(--txt2);margin-bottom:28px;line-height:1.7}
+.age-buttons{display:flex;gap:14px;justify-content:center}
+
+/* TOAST */
+#toast-container{position:fixed;bottom:28px;right:28px;z-index:1000;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--bg4);border:1px solid var(--border2);border-radius:var(--r);padding:12px 20px;font-size:13px;min-width:240px;box-shadow:var(--sh);animation:toastIn .3s ease;display:flex;align-items:center;gap:10px}
+.toast.success{border-left:3px solid var(--green)}
+.toast.error{border-left:3px solid var(--red)}
+.toast.info{border-left:3px solid var(--gold)}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+
+/* SEARCH INPUT */
+.search-input{padding:8px 14px;background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);color:var(--txt);font-size:13px;min-width:200px;transition:border-color .2s}
+.search-input:focus{outline:none;border-color:var(--gold)}
+.search-input::placeholder{color:var(--txt3)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .channels-grid{grid-template-columns:repeat(2,1fr)}
+  .articles-grid{grid-template-columns:repeat(2,1fr)}
+  .content-with-sidebar{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .charts-row{grid-template-columns:1fr}
+  .platforms-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .main-nav{display:none}
+  #mobile-menu-btn{display:block}
+  .channels-grid{grid-template-columns:1fr}
+  .articles-grid{grid-template-columns:1fr}
+  .admin-sidebar{width:200px}
+  .admin-main{margin-left:200px}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .tips-grid{grid-template-columns:1fr}
+}
+@media(max-width:580px){
+  .admin-sidebar{display:none}
+  .admin-main{margin-left:0}
+  .kpi-grid{grid-template-columns:1fr}
+}
+
+/* AD SLOT INLINE IMAGES */
+.ad-slot-active{border-style:solid;border-color:var(--border)}
+.ad-slot-active .ad-slot-inner{display:none}
+</style>
+</head>
+<body>
+
+<!-- ════════ AGE VERIFICATION ════════ -->
+<div id="age-modal">
+  <div class="age-box">
+    <div class="dice-icon">🎰</div>
+    <h2>年龄验证</h2>
+    <p>本网站包含博彩娱乐内容，仅适合 <strong style="color:var(--gold)">18岁及以上</strong> 的成年人访问。<br><br>请确认您已满18周岁并了解您所在地区的相关法律法规。</p>
+    <div class="age-buttons">
+      <button class="btn btn-primary" onclick="confirmAge(true)" style="font-size:15px;padding:12px 28px">✓ 我已满18岁</button>
+      <button class="btn btn-ghost" onclick="confirmAge(false)">未满18岁</button>
+    </div>
+    <p style="font-size:11px;color:var(--txt3);margin-top:20px">18+ Only · Gamble Responsibly · GamCare</p>
+  </div>
+</div>
+
+<!-- ════════ TOAST ════════ -->
+<div id="toast-container"></div>
+
+<!-- ════════ MODAL ════════ -->
+<div id="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-title">标题</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     FRONTEND APP
+════════════════════════════════════ -->
+<div id="frontend-app">
+
+  <!-- HEADER -->
+  <header id="site-header">
+    <div class="header-inner">
+      <div class="logo" onclick="navigateTo('home')" style="cursor:pointer">
+        BetMaster Pro
+        <span>专业博彩攻略平台</span>
+      </div>
+      <nav class="main-nav">
+        <a class="nav-link" onclick="navigateTo('home')" href="#">🏠 首页</a>
+        <a class="nav-link" onclick="navigateTo('blackjack')" href="#">🃏 21点</a>
+        <a class="nav-link" onclick="navigateTo('slots')" href="#">🎰 老虎机</a>
+        <a class="nav-link" onclick="navigateTo('baccarat')" href="#">🎴 百家乐</a>
+        <a class="nav-link" onclick="navigateTo('texas')" href="#">♠ 德州扑克</a>
+      </nav>
+      <div class="header-actions">
+        <span class="age-badge">18+</span>
+        <button class="btn btn-primary btn-sm" onclick="navigateTo('admin-login')">管理后台</button>
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+    <div id="mobile-nav">
+      <a class="nav-link" onclick="navigateTo('home');toggleMobileMenu()" href="#">🏠 首页</a>
+      <a class="nav-link" onclick="navigateTo('blackjack');toggleMobileMenu()" href="#">🃏 21点</a>
+      <a class="nav-link" onclick="navigateTo('slots');toggleMobileMenu()" href="#">🎰 老虎机</a>
+      <a class="nav-link" onclick="navigateTo('baccarat');toggleMobileMenu()" href="#">🎴 百家乐</a>
+      <a class="nav-link" onclick="navigateTo('texas');toggleMobileMenu()" href="#">♠ 德州扑克</a>
+    </div>
+  </header>
+
+  <!-- ══ HOME PAGE ══ -->
+  <div id="page-home" class="page">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-diamonds"></div>
+      <div style="position:relative;z-index:1">
+        <div class="hero-tag">🏆 专业 · 权威 · 实战</div>
+        <h1><span class="gold-gradient">掌握策略</span><br>赢在赌场</h1>
+        <p>专业博彩攻略平台，提供21点、老虎机、百家乐、德州扑克的玩法教学、策略分析与实战建议</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="navigateTo('blackjack')" style="font-size:15px;padding:13px 32px">开始学习 →</button>
+          <button class="btn btn-outline" onclick="document.getElementById('channels-section').scrollIntoView({behavior:'smooth'})">探索频道</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">50+</div><div class="lbl">专业攻略</div></div>
+          <div class="hero-stat"><div class="num">4</div><div class="lbl">游戏频道</div></div>
+          <div class="hero-stat"><div class="num">10万+</div><div class="lbl">月活读者</div></div>
+          <div class="hero-stat"><div class="num">98%</div><div class="lbl">用户满意</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AD HOME TOP -->
+    <div class="container" style="padding-top:0;padding-bottom:16px">
+      <div class="ad-slot ad-slot-728" id="AD-HOME-TOP" onclick="adClick('AD-HOME-TOP')">
+        <span class="ad-sponsor-tag">赞助</span>
+        <div class="ad-slot-inner">
+          <div class="ad-label">广告位 · AD-HOME-TOP · 728×90</div>
+          <div class="ad-title">🎰 顶级博彩平台 — 新用户专属优惠</div>
+          <div class="ad-cta">立即领取首存奖金 →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHANNELS -->
+    <section class="section" id="channels-section">
+      <div class="container">
+        <div class="section-header">
+          <h2><span class="gold-gradient">四大游戏频道</span></h2>
+          <p>选择你感兴趣的游戏，深入学习专业策略</p>
+        </div>
+        <div class="channels-grid">
+          <div class="channel-card channel-card-bj" onclick="navigateTo('blackjack')">
+            <span class="ch-icon">🃏</span>
+            <div class="ch-title">21点攻略</div>
+            <div class="ch-desc">掌握基础策略表，将庄家优势降至0.5%以下。Hi-Lo计牌法进阶指南。</div>
+            <div style="margin-top:16px"><span class="badge badge-gold">15篇攻略</span></div>
+            <span class="ch-arrow">→</span>
+          </div>
+          <div class="channel-card channel-card-slots" onclick="navigateTo('slots')">
+            <span class="ch-icon">🎰</span>
+            <div class="ch-title">老虎机</div>
+            <div class="ch-desc">RTP解析、波动性选择、免费旋转技巧。精选高RTP机器推荐。</div>
+            <div style="margin-top:16px"><span class="badge badge-red">12篇攻略</span></div>
+            <span class="ch-arrow">→</span>
+          </div>
+          <div class="channel-card channel-card-bac" onclick="navigateTo('baccarat')">
+            <span class="ch-icon">🎴</span>
+            <div class="ch-title">百家乐</div>
+            <div class="ch-desc">押庄 vs 押闲深度分析，路单解读，资金管理策略详解。</div>
+            <div style="margin-top:16px"><span class="badge" style="background:rgba(41,128,185,.15);color:var(--blue);border:1px solid rgba(41,128,185,.3)">13篇攻略</span></div>
+            <span class="ch-arrow">→</span>
+          </div>
+          <div class="channel-card channel-card-tex" onclick="navigateTo('texas')">
+            <span class="ch-icon">♠</span>
+            <div class="ch-title">德州扑克</div>
+            <div class="ch-desc">GTO理论基础、起手牌选择、底池赔率计算。从新手到高手。</div>
+            <div style="margin-top:16px"><span class="badge badge-green">11篇攻略</span></div>
+            <span class="ch-arrow">→</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTICLES + SIDEBAR -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="content-with-sidebar">
+          <div class="main-content">
+            <div class="section-header">
+              <h2>最新攻略文章</h2>
+              <p>来自专业团队的最新内容</p>
+            </div>
+            <div id="home-articles-grid" class="articles-grid"></div>
+          </div>
+          <div class="sidebar">
+            <div class="ad-slot ad-slot-300x600" style="margin-bottom:20px" id="AD-HOME-SIDE" onclick="adClick('AD-HOME-SIDE')">
+              <span class="ad-sponsor-tag">赞助</span>
+              <div class="ad-slot-inner">
+                <div class="ad-label">广告 · 300×600</div>
+                <div class="ad-title">🎯 高端博彩平台</div>
+                <div class="ad-cta">点击了解 →</div>
+              </div>
+            </div>
+            <div class="card" style="margin-bottom:16px">
+              <h4 style="font-family:var(--fd);margin-bottom:14px;color:var(--gold)">热门频道</h4>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div onclick="navigateTo('blackjack')" style="cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px;border-radius:var(--r);transition:background .2s" onmouseover="this.style.background='var(--bg4)'" onmouseout="this.style.background=''"><span>🃏</span><span style="font-size:13px">21点攻略中心</span></div>
+                <div onclick="navigateTo('slots')" style="cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px;border-radius:var(--r);transition:background .2s" onmouseover="this.style.background='var(--bg4)'" onmouseout="this.style.background=''"><span>🎰</span><span style="font-size:13px">老虎机玩法指南</span></div>
+                <div onclick="navigateTo('baccarat')" style="cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px;border-radius:var(--r);transition:background .2s" onmouseover="this.style.background='var(--bg4)'" onmouseout="this.style.background=''"><span>🎴</span><span style="font-size:13px">百家乐策略解析</span></div>
+                <div onclick="navigateTo('texas')" style="cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px;border-radius:var(--r);transition:background .2s" onmouseover="this.style.background='var(--bg4)'" onmouseout="this.style.background=''"><span>♠</span><span style="font-size:13px">德州扑克教程</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AD MID -->
+    <div class="container" style="padding-bottom:12px">
+      <div class="ad-slot ad-slot-970" id="AD-HOME-MID" onclick="adClick('AD-HOME-MID')">
+        <span class="ad-sponsor-tag">赞助</span>
+        <div class="ad-slot-inner">
+          <div class="ad-label">广告 · AD-HOME-MID · 970×90</div>
+          <div class="ad-title">🎲 全球顶级在线赌场 — 提款极速 · 游戏丰富 · 信誉保障</div>
+          <div class="ad-cta">立即注册领取欢迎礼包 →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLATFORMS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>推荐合作平台</h2>
+          <p>经过严格筛选的持牌正规博彩平台</p>
+        </div>
+        <div class="platforms-grid">
+          <div class="platform-card" onclick="adClick('PLATFORM-1')">
+            <div class="plat-icon">🌟</div>
+            <div class="plat-name">GrandCasino</div>
+            <div class="plat-rating">★★★★★ 5.0/5</div>
+            <div class="plat-desc">持MGA牌照，200+游戏，24小时中文客服，首存100%奖金</div>
+            <button class="btn btn-primary btn-sm" style="width:100%">立即游玩</button>
+          </div>
+          <div class="platform-card" onclick="adClick('PLATFORM-2')">
+            <div class="plat-icon">👑</div>
+            <div class="plat-name">RoyalBet</div>
+            <div class="plat-rating">★★★★½ 4.8/5</div>
+            <div class="plat-desc">Curacao持牌，老虎机超2000款，每日返水，闪电提款</div>
+            <button class="btn btn-primary btn-sm" style="width:100%">立即游玩</button>
+          </div>
+          <div class="platform-card" onclick="adClick('PLATFORM-3')">
+            <div class="plat-icon">💎</div>
+            <div class="plat-name">DiamondPlay</div>
+            <div class="plat-rating">★★★★½ 4.7/5</div>
+            <div class="plat-desc">UKGC认证，专注百家乐，真人荷官，支持加密货币</div>
+            <button class="btn btn-primary btn-sm" style="width:100%">立即游玩</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AD BOTTOM -->
+    <div class="container" style="padding-bottom:16px">
+      <div class="ad-slot ad-slot-970x250" id="AD-HOME-BOT" onclick="adClick('AD-HOME-BOT')">
+        <span class="ad-sponsor-tag">赞助</span>
+        <div class="ad-slot-inner">
+          <div class="ad-label">广告位 · AD-HOME-BOT · 970×250</div>
+          <div class="ad-title" style="font-size:18px;font-family:var(--fd)">🏆 全球最受欢迎的在线赌场</div>
+          <p style="font-size:13px;color:var(--txt2);margin:8px 0">新用户注册即送 $200 欢迎奖金 · 100% 首存奖励</p>
+          <div class="ad-cta" style="font-size:14px">点击领取专属优惠 →</div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /page-home -->
+
+  <!-- ══ BLACKJACK PAGE ══ -->
+  <div id="page-blackjack" class="page">
+    <div class="container">
+      <div style="padding-top:24px">
+        <div class="breadcrumb"><a onclick="navigateTo('home')" href="#">首页</a><span class="sep">›</span><span>21点攻略</span></div>
+        <div class="ad-slot ad-slot-728" style="margin-bottom:24px" id="AD-BJ-TOP" onclick="adClick('AD-BJ-TOP')">
+          <span class="ad-sponsor-tag">赞助</span>
+          <div class="ad-slot-inner"><div class="ad-label">广告 · AD-BJ-TOP</div><div class="ad-title">🃏 在线21点平台推荐 — 支持基础策略练习模式</div><div class="ad-cta">免费体验 →</div></div>
+        </div>
+        <div class="content-with-sidebar">
+          <div class="main-content">
+            <div class="channel-hero">
+              <div class="channel-hero-inner">
+                <div class="channel-hero-icon">🃏</div>
+                <div>
+                  <h1 class="gold-gradient">21点攻略中心</h1>
+                  <div class="subtitle">掌握基础策略，将庄家优势降至0.5%以下</div>
+                </div>
+              </div>
+            </div>
+            <div class="tabs-nav">
+              <button class="tab-btn active" onclick="switchTab(this,'bj-rules')">📖 玩法规则</button>
+              <button class="tab-btn" onclick="switchTab(this,'bj-strategy')">🎯 策略建议</button>
+              <button class="tab-btn" onclick="switchTab(this,'bj-tips')">🏆 实战技巧</button>
+              <button class="tab-btn" onclick="switchTab(this,'bj-articles')">📰 相关文章</button>
+            </div>
+            <!-- RULES TAB -->
+            <div id="bj-rules" class="tab-pane active">
+              <div class="prose">
+                <h2>21点基础规则</h2>
+                <div class="highlight"><strong>游戏目标：</strong>手牌点数之和尽量接近21点，但不超过21点，同时比庄家的点数更高。</div>
+                <h3>牌值计算</h3>
+                <ul><li><strong>数字牌（2-10）</strong>：面值即点数</li><li><strong>花牌（J、Q、K）</strong>：均为10点</li><li><strong>A（Ace）</strong>：灵活为1点或11点，取对玩家有利的值</li></ul>
+                <h3>基本操作</h3>
+                <table class="strategy-table">
+                  <tr><th>操作</th><th>英文</th><th>条件</th><th>说明</th></tr>
+                  <tr><td><strong class="gold">要牌</strong></td><td>Hit</td><td>任何时候</td><td>再要一张牌</td></tr>
+                  <tr><td><strong class="gold">停牌</strong></td><td>Stand</td><td>任何时候</td><td>不再要牌，等待结算</td></tr>
+                  <tr><td><strong class="gold">加倍</strong></td><td>Double Down</td><td>通常仅首两张</td><td>追加等额赌注，只能再要一张</td></tr>
+                  <tr><td><strong class="gold">分牌</strong></td><td>Split</td><td>首两张为对子</td><td>分成两手分别游戏</td></tr>
+                  <tr><td><strong class="gold">投降</strong></td><td>Surrender</td><td>首两张</td><td>放弃半注，退出当局</td></tr>
+                </table>
+                <h3>特殊情况</h3>
+                <p><strong>天牌（Natural Blackjack）：</strong>首两张牌为 A + 10点牌，通常赔率3:2，优于普通获胜（1:1）。</p>
+                <p><strong>爆牌（Bust）：</strong>任意一方超过21点即为爆牌，直接判负。</p>
+                <p><strong>平局（Push）：</strong>玩家与庄家点数相同，退还原注。</p>
+              </div>
+            </div>
+            <!-- STRATEGY TAB -->
+            <div id="bj-strategy" class="tab-pane">
+              <div class="prose">
+                <h2>基础策略表（Basic Strategy）</h2>
+                <div class="highlight">基础策略是数学上最优的决策方案，长期使用可将庄家优势降至 <strong>0.5%</strong> 以下，是唯一被数学证明的最优打法。</div>
+                <h3>硬牌策略（Hard Hands）</h3>
+                <table class="strategy-table">
+                  <tr><th>玩家手牌</th><th>庄家 2-3</th><th>庄家 4-6</th><th>庄家 7-8</th><th>庄家 9-A</th></tr>
+                  <tr><td><strong>8以下</strong></td><td class="s-hit">Hit</td><td class="s-hit">Hit</td><td class="s-hit">Hit</td><td class="s-hit">Hit</td></tr>
+                  <tr><td><strong>9</strong></td><td class="s-hit">Hit</td><td class="s-double">Double</td><td class="s-hit">Hit</td><td class="s-hit">Hit</td></tr>
+                  <tr><td><strong>10-11</strong></td><td class="s-double">Double</td><td class="s-double">Double</td><td class="s-double">Double</td><td class="s-hit">Hit/Dbl</td></tr>
+                  <tr><td><strong>12-16</strong></td><td class="s-hit">Hit</td><td class="s-stand">Stand</td><td class="s-hit">Hit</td><td class="s-hit">Hit</td></tr>
+                  <tr><td><strong>17+</strong></td><td class="s-stand">Stand</td><td class="s-stand">Stand</td><td class="s-stand">Stand</td><td class="s-stand">Stand</td></tr>
+                </table>
+                <h3>软牌策略（Soft Hands，含A）</h3>
+                <table class="strategy-table">
+                  <tr><th>玩家手牌</th><th>庄家 2-3</th><th>庄家 4-6</th><th>庄家 7-8</th><th>庄家 9-A</th></tr>
+                  <tr><td><strong>A+2 / A+3</strong></td><td class="s-hit">Hit</td><td class="s-double">Double</td><td class="s-hit">Hit</td><td class="s-hit">Hit</td></tr>
+                  <tr><td><strong>A+4 / A+5</strong></td><td class="s-hit">Hit</td><td class="s-double">Double</td><td class="s-hit">Hit</td><td class="s-hit">Hit</td></tr>
+                  <tr><td><strong>A+6</strong></td><td class="s-hit">Hit</td><td class="s-double">Double</td><td class="s-hit">Hit</td><td class="s-hit">Hit</td></tr>
+                  <tr><td><strong>A+7</strong></td><td class="s-stand">Stand</td><td class="s-double">Double</td><td class="s-stand">Stand</td><td class="s-hit">Hit</td></tr>
+                  <tr><td><strong>A+8 / A+9</strong></td><td class="s-stand">Stand</td><td class="s-stand">Stand</td><td class="s-stand">Stand</td><td class="s-stand">Stand</td></tr>
+                </table>
+                <h3>分牌策略（Pairs）</h3>
+                <table class="strategy-table">
+                  <tr><th>对子</th><th>建议操作</th><th>说明</th></tr>
+                  <tr><td><strong>AA</strong></td><td class="s-split">永远分牌</td><td>两张A分开最大化期望值</td></tr>
+                  <tr><td><strong>88</strong></td><td class="s-split">永远分牌</td><td>16点是最差手牌，分开改善</td></tr>
+                  <tr><td><strong>10 / JJ / QQ / KK</strong></td><td class="s-stand">永不分牌</td><td>20点极强，无需冒险</td></tr>
+                  <tr><td><strong>55</strong></td><td class="s-double">永不分牌</td><td>10点适合加倍</td></tr>
+                  <tr><td><strong>99</strong></td><td class="s-split">大多分牌</td><td>庄家7/10/A除外</td></tr>
+                </table>
+                <h3>进阶：Hi-Lo计牌法</h3>
+                <div class="highlight"><strong>计牌值：</strong>2-6 = +1（低牌）；7-9 = 0（中性）；10-A = -1（高牌）。运牌数越高，牌堆越有利于玩家，可适当增加赌注。</div>
+              </div>
+            </div>
+            <!-- TIPS TAB -->
+            <div id="bj-tips" class="tab-pane">
+              <div class="prose">
+                <h2>实战技巧与建议</h2>
+                <div class="tips-grid">
+                  <div class="tip-card"><div class="tip-num">01</div><p><strong>永远不买保险（Insurance）</strong><br>保险赌注的庄家优势超过7%，是21点桌上最差的投注选项，无论何时都应拒绝。</p></div>
+                  <div class="tip-card"><div class="tip-num">02</div><p><strong>选择3:2赔率桌</strong><br>天牌赔率3:2与6:5差别巨大。以100美元赌注计算，长期下来6:5桌会多损失约1.4%。</p></div>
+                  <div class="tip-card"><div class="tip-num">03</div><p><strong>严格执行基础策略</strong><br>直觉和"感觉"在统计上表现更差。基础策略是数学优化的，情绪化操作会增加庄家优势。</p></div>
+                  <div class="tip-card"><div class="tip-num">04</div><p><strong>设定止损与止盈</strong><br>单次游戏亏损超过预算50%立即离桌，赢利翻倍同样考虑收手，避免逆转局面。</p></div>
+                  <div class="tip-card"><div class="tip-num">05</div><p><strong>选有利规则的桌</strong><br>优选允许 Surrender（投降）、Resplit、Double After Split（DAS）的桌，规则越有利优势越小。</p></div>
+                  <div class="tip-card"><div class="tip-num">06</div><p><strong>资金管理原则</strong><br>单注建议为总资金的2%-5%。赌桌最低注额建议不超过资金的1%，确保足够游戏时间。</p></div>
+                </div>
+                <div class="highlight" style="margin-top:24px">⚠️ <strong>负责任赌博提示：</strong>博彩存在风险，本站内容仅供娱乐参考，不保证盈利。请理性对待，量力而行。</div>
+              </div>
+            </div>
+            <!-- ARTICLES TAB -->
+            <div id="bj-articles" class="tab-pane">
+              <div id="bj-articles-list"></div>
+            </div>
+          </div>
+          <!-- SIDEBAR -->
+          <div class="sidebar">
+            <div class="ad-slot ad-slot-300x250" style="margin-bottom:16px" id="AD-BJ-SIDE-TOP" onclick="adClick('AD-BJ-SIDE-TOP')">
+              <span class="ad-sponsor-tag">赞助</span>
+              <div class="ad-slot-inner"><div class="ad-label">广告 · 300×250</div><div class="ad-title">🃏 21点专属平台</div><div class="ad-cta">免费试玩 →</div></div>
+            </div>
+            <div class="card" style="margin-bottom:16px">
+              <h4 style="font-family:var(--fd);color:var(--gold);margin-bottom:12px">📊 胜率速查</h4>
+              <div style="font-size:13px;color:var(--txt2);display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;justify-content:space-between"><span>玩家基础胜率</span><strong class="gold">49.5%</strong></div>
+                <div style="display:flex;justify-content:space-between"><span>庄家优势（基础策略）</span><strong style="color:var(--green)">0.5%</strong></div>
+                <div style="display:flex;justify-content:space-between"><span>天牌赔率（3:2）</span><strong class="gold">4.75%</strong></div>
+                <div style="display:flex;justify-content:space-between"><span>爆牌概率（16点）</span><strong style="color:var(--red)">61.5%</strong></div>
+              </div>
+            </div>
+            <div class="ad-slot ad-slot-300x600" id="AD-BJ-SIDE-BOT" onclick="adClick('AD-BJ-SIDE-BOT')">
+              <span class="ad-sponsor-tag">赞助</span>
+              <div class="ad-slot-inner"><div class="ad-label">广告 · 300×600</div><div class="ad-title">💰 精选赌场平台</div><div class="ad-cta">查看详情 →</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- AD MID -->
+        <div class="ad-slot ad-slot-970" style="margin:24px 0" id="AD-BJ-MID" onclick="adClick('AD-BJ-MID')">
+          <span class="ad-sponsor-tag">赞助</span>
+          <div class="ad-slot-inner"><div class="ad-label">广告 · AD-BJ-MID</div><div class="ad-title">🎯 掌握21点策略，在顶级平台实战验证</div><div class="ad-cta">注册领取新人礼包 →</div></div>
+        </div>
+        <!-- AD BOT -->
+        <div class="ad-slot ad-slot-970x250" style="margin-bottom:40px" id="AD-BJ-BOT" onclick="adClick('AD-BJ-BOT')">
+          <span class="ad-sponsor-tag">赞助</span>
+          <div class="ad-slot-inner"><div class="ad-label">广告 · AD-BJ-BOT · 970×250</div><div class="ad-title" style="font-size:18px;font-family:var(--fd)">🃏 在线21点直播体验</div><p style="font-size:13px;color:var(--txt2);margin:8px 0">真人荷官 · 多桌可选 · 中文界面 · 随时开局</p><div class="ad-cta">免费注册体验 →</div></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /page-blackjack -->
+
+  <!-- ══ SLOTS PAGE ══ -->
+  <div id="page-slots" class="page">
+    <div class="container">
+      <div style="padding-top:24px">
+        <div class="breadcrumb"><a onclick="navigateTo('home')" href="#">首页</a><span class="sep">›</span><span>老虎机</span></div>
+        <div class="ad-slot ad-slot-728" style="margin-bottom:24px" id="AD-SLOTS-TOP" onclick="adClick('AD-SLOTS-TOP')">
+          <span class="ad-sponsor-tag">赞助</span>
+          <div class="ad-slot-inner"><div class="ad-label">广告 · AD-SLOTS-TOP</div><div class="ad-title">🎰 老虎机专属平台 — 2000+款机器，RTP最高99%</div><div class="ad-cta">免费旋转体验 →</div></div>
+        </div>
+        <div class="content-with-sidebar">
+          <div class="main-content">
+            <div class="channel-hero">
+              <div class="channel-hero-inner">
+                <div class="channel-hero-icon">🎰</div>
+                <div>
+                  <h1 class="gold-gradient">老虎机攻略中心</h1>
+                  <div class="subtitle">选对机器，管好资金，理性享受旋转乐趣</div>
+                </div>
+              </div>
+            </div>
+            <div class="tabs-nav">
+              <button class="tab-btn active" onclick="switchTab(this,'slots-rules')">📖 玩法介绍</button>
+              <button class="tab-btn" onclick="switchTab(this,'slots-strategy')">🎯 选机策略</button>
+              <button class="tab-btn" onclick="switchTab(this,'slots-tips')">🏆 实战技巧</button>
+              <button class="tab-btn" onclick="switchTab(this,'slots-articles')">📰 相关文章</button>
+            </div>
+            <div id="slots-rules" class="tab-pane active">
+              <div class="prose">
+                <h2>老虎机类型大全</h2>
+                <table class="strategy-table">
+                  <tr><th>类型</th><th>特点</th><th>波动性</th><th>适合人群</th></tr>
+                  <tr><td><strong>经典3轴</strong></td><td>传统滚轮，简洁规则</td><td class="s-stand">低</td><td>新手入门</td></tr>
+                  <tr><td><strong>视频老虎机</strong></td><td>5轴多线，丰富功能</td><td style="color:#e67e22">中高</td><td>进阶玩家</td></tr>
+                  <tr><td><strong>累积奖池</strong></td><td>全网联动奖金池</td><td class="s-hit">极高</td><td>追求大奖</td></tr>
+                  <tr><td><strong>Megaways</strong></td><td>变化赢法数，最高可达数万路</td><td class="s-hit">高</td><td>刺激体验</td></tr>
+                  <tr><td><strong>买入Feature</strong></td><td>直接触发免费旋转</td><td class="s-hit">高</td><td>资金充足者</td></tr>
+                </table>
+                <h2>关键术语解析</h2>
+                <div class="highlight"><strong>RTP（Return to Player 返还率）：</strong>理论上玩家长期可拿回的赌注比例。RTP 96% 意味着每投入100元，理论上返回96元。选择RTP ≥ 96% 的机器。</div>
+                <h3>波动性（Volatility）</h3>
+                <ul><li><strong>低波动：</strong>频繁出现小额奖励，资金消耗慢，适合休闲玩家</li><li><strong>中波动：</strong>平衡频率与奖金额度，最受欢迎</li><li><strong>高波动：</strong>长时间无奖励，但一旦触发可能高倍赔付</li></ul>
+                <h3>常见特殊功能</h3>
+                <ul><li><strong>Wild符号：</strong>万能替代符，可组合任何符号形成连线</li><li><strong>Scatter符号：</strong>分散在任意位置均有效，通常触发免费旋转</li><li><strong>Free Spins：</strong>免费旋转轮次，常附带额外乘数（x2、x3...）</li><li><strong>Bonus Game：</strong>独立小游戏环节，往往赔率最高</li><li><strong>Cascading Reels：</strong>消除已得奖符号，新符号补位，连锁触发，乘数累积</li></ul>
+              </div>
+            </div>
+            <div id="slots-strategy" class="tab-pane">
+              <div class="prose">
+                <h2>选机策略详解</h2>
+                <h3>第一步：确认RTP</h3>
+                <p>在游戏信息页面查找RTP数值。优选RTP ≥ 96%。知名高RTP机器参考：</p>
+                <table class="strategy-table">
+                  <tr><th>机器名称</th><th>开发商</th><th>RTP</th><th>波动性</th></tr>
+                  <tr><td><strong>Mega Joker</strong></td><td>NetEnt</td><td class="s-stand">99%</td><td class="s-stand">低</td></tr>
+                  <tr><td><strong>Jackpot 6000</strong></td><td>NetEnt</td><td class="s-stand">98.86%</td><td style="color:#e67e22">中</td></tr>
+                  <tr><td><strong>Book of Dead</strong></td><td>Play'n GO</td><td class="s-stand">96.21%</td><td class="s-hit">高</td></tr>
+                  <tr><td><strong>Sweet Bonanza</strong></td><td>Pragmatic</td><td class="s-stand">96.51%</td><td class="s-hit">高</td></tr>
+                  <tr><td><strong>Dead or Alive 2</strong></td><td>NetEnt</td><td class="s-stand">96.8%</td><td class="s-hit">极高</td></tr>
+                </table>
+                <h3>第二步：匹配资金与波动性</h3>
+                <div class="highlight">💰 <strong>资金 &lt; $100：</strong>选低/中波动机器，保证游戏时间<br>💰💰 <strong>资金 $100-$500：</strong>可尝试中高波动<br>💰💰💰 <strong>资金 &gt; $500：</strong>可挑战高波动和买入Feature</div>
+                <h3>资金管理铁则</h3>
+                <ul><li>单次旋转金额 = 总预算的 0.5%~1%（例如总资金$100，每转$0.5~$1）</li><li>为老虎机单独设立游戏预算，与其他游戏隔离</li><li>设定盈利目标（如赢得50%），到达即考虑离场</li><li>设定止损上限（如亏损30%），立即停止</li></ul>
+              </div>
+            </div>
+            <div id="slots-tips" class="tab-pane">
+              <div class="prose">
+                <h2>老虎机实战12条军规</h2>
+                <div class="tips-grid">
+                  <div class="tip-card"><div class="tip-num">01</div><p><strong>先看RTP，再下注</strong><br>每局开始前查看游戏信息页的RTP，低于94%的机器建议跳过。</p></div>
+                  <div class="tip-card"><div class="tip-num">02</div><p><strong>充分利用免费旋转</strong><br>用平台赠送的免费旋转了解机器特性，不要把自己的钱用于探索期。</p></div>
+                  <div class="tip-card"><div class="tip-num">03</div><p><strong>避免追逐损失</strong><br>连续亏损后加注是最常见错误。输钱时减注或暂停，切勿加倍赌注追回。</p></div>
+                  <div class="tip-card"><div class="tip-num">04</div><p><strong>不迷信"冷热机"</strong><br>每次旋转结果完全独立，上一局爆奖不影响下一局，不存在"该出奖了"的说法。</p></div>
+                  <div class="tip-card"><div class="tip-num">05</div><p><strong>了解最大奖金上限</strong><br>部分平台设有单次最大赢钱上限，超出部分不计入。下注前务必查看条款。</p></div>
+                  <div class="tip-card"><div class="tip-num">06</div><p><strong>关注奖金流水要求</strong><br>使用奖金时注意流水倍数要求（通常30-50倍），老虎机通常100%计入流水。</p></div>
+                </div>
+              </div>
+            </div>
+            <div id="slots-articles" class="tab-pane"><div id="slots-articles-list"></div></div>
+          </div>
+          <div class="sidebar">
+            <div class="ad-slot ad-slot-300x250" style="margin-bottom:16px" id="AD-SLOTS-SIDE-TOP" onclick="adClick('AD-SLOTS-SIDE-TOP')">
+              <span class="ad-sponsor-tag">赞助</span>
+              <div class="ad-slot-inner"><div class="ad-label">广告 · 300×250</div><div class="ad-title">🎰 老虎机专区</div><div class="ad-cta">2000+款机器 →</div></div>
+            </div>
+            <div class="card" style="margin-bottom:16px">
+              <h4 style="font-family:var(--fd);color:var(--gold);margin-bottom:12px">🎰 RTP快查</h4>
+              <div style="font-size:13px;color:var(--txt2);display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;justify-content:space-between"><span>优质RTP门槛</span><strong class="gold">≥ 96%</strong></div>
+                <div style="display:flex;justify-content:space-between"><span>行业平均RTP</span><strong style="color:var(--green)">95.5%</strong></div>
+                <div style="display:flex;justify-content:space-between"><span>累积奖池RTP</span><strong style="color:var(--red)">~88-92%</strong></div>
+                <div style="display:flex;justify-content:space-between"><span>建议单转比例</span><strong class="gold">0.5-1%</strong></div>
+              </div>
+            </div>
+            <div class="ad-slot ad-slot-300x600" id="AD-SLOTS-SIDE-BOT" onclick="adClick('AD-SLOTS-SIDE-BOT')">
+              <span class="ad-sponsor-tag">赞助</span>
+              <div class="ad-slot-inner"><div class="ad-label">广告 · 300×600</div><div class="ad-title">💫 顶级老虎机平台</div><div class="ad-cta">查看推荐 →</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ad-slot ad-slot-970" style="margin:24px 0" id="AD-SLOTS-MID" onclick="adClick('AD-SLOTS-MID')">
+          <span class="ad-sponsor-tag">赞助</span>
+          <div class="ad-slot-inner"><div class="ad-label">广告 · AD-SLOTS-MID</div><div class="ad-title">🎰 全球最多老虎机平台 — 每日免费旋转等你领</div><div class="ad-cta">立即领取 →</div></div>
+        </div>
+        <div class="ad-slot ad-slot-970x250" style="margin-bottom:40px" id="AD-SLOTS-BOT" onclick="adClick('AD-SLOTS-BOT')">
+          <span class="ad-sponsor-tag">赞助</span>
+          <div class="ad-slot-inner"><div class="ad-label">广告 · AD-SLOTS-BOT · 970×250</div><div class="ad-title" style="font-size:18px;font-family:var(--fd)">🎁 老虎机新手大礼包</div><p style="font-size:13px;color:var(--txt2);margin:8px 0">100次免费旋转 + 首存200%奖金 · 限时优惠</p><div class="ad-cta">立即领取 →</div></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /page-slots -->
+
+  <!-- ══ BACCARAT PAGE ══ -->
+  <div id="page-baccarat" class="page">
+    <div class="container">
+      <div style="padding-top:24px">
+        <div class="breadcrumb"><a onclick="navigateTo('home')" href="#">首页</a><span class="sep">›</span><span>百家乐</span></div>
+        <div class="ad-slot ad-slot-728" style="margin-bottom:24px" id="AD-BAC-TOP" onclick="adClick('AD-BAC-TOP')">
+          <span class="ad-sponsor-tag">赞助</span>
+          <div class="ad-slot-inner"><div class="ad-label">广告 · AD-BAC-TOP</div><div class="ad-title">🎴 真人百家乐平台 — 专业荷官，实时直播</div><div class="ad-cta">体验真人百家乐 →</div></div>
+        </div>
+        <div class="content-with-sidebar">
+          <div class="main-content">
+            <div class="channel-hero">
+              <div class="channel-hero-inner">
+                <div class="channel-hero-icon">🎴</div>
+                <div>
+                  <h1 class="gold-gradient">百家乐攻略中心</h1>
+                  <div class="subtitle">全球最受欢迎的赌场游戏，策略简单但学问深远</div>
+                </div>
+              </div>
+            </div>
+            <div class="tabs-nav">
+              <button class="tab-btn active" onclick="switchTab(this,'bac-rules')">📖 玩法规则</button>
+              <button class="tab-btn" onclick="switchTab(this,'bac-strategy')">🎯 投注策略</button>
+              <button class="tab-btn" onclick="switchTab(this,'bac-tips')">🏆 实战技巧</button>
+              <button class="tab-btn" onclick="switchTab(this,'bac-articles')">📰 相关文章</button>
+            </div>
+            <div id="bac-rules" class="tab-pane active">
+              <div class="prose">
+                <h2>百家乐完整玩法</h2>
+                <div class="highlight"><strong>游戏目标：</strong>预测"庄（Banker）"或"闲（Player）"哪方手牌点数更接近9，或押注两者打平（和局）。</div>
+                <h3>点数计算方式</h3>
+                <ul><li>A = 1点，2-9 = 面值，10/J/Q/K = 0点</li><li>两张牌相加后只取个位数（如 7+8=15，取5点；9+3=12，取2点）</li><li>手牌点数范围：0~9，9点为最高</li></ul>
+                <h3>补牌规则（庄闲）</h3>
+                <table class="strategy-table">
+                  <tr><th>闲家点数</th><th>闲家操作</th><th>庄家点数</th><th>庄家补牌条件</th></tr>
+                  <tr><td>0 - 5</td><td class="s-hit">补牌</td><td>0 - 2</td><td class="s-hit">必补（不论闲家）</td></tr>
+                  <tr><td>6 - 7</td><td class="s-stand">不补</td><td>3</td><td>闲补牌点≠8</td></tr>
+                  <tr><td>8 - 9</td><td class="s-stand">天牌/不补</td><td>4</td><td>闲补牌点为2-7</td></tr>
+                  <tr><td></td><td></td><td>5</td><td>闲补牌点为4-7</td></tr>
+                  <tr><td></td><td></td><td>6</td><td>闲补牌点为6-7</td></tr>
+                  <tr><td></td><td></td><td>7</td><td class="s-stand">不补</td></tr>
+                </table>
+                <h3>赔率与庄家优势</h3>
+                <table class="strategy-table">
+                  <tr><th>投注项</th><th>赔率</th><th>庄家优势</th><th>推荐度</th></tr>
+                  <tr><td><strong>庄（Banker）</strong></td><td>0.95:1（抽5%佣金）</td><td class="s-stand">1.06%</td><td class="s-stand">★★★★★</td></tr>
+                  <tr><td><strong>闲（Player）</strong></td><td>1:1</td><td style="color:#e67e22">1.24%</td><td style="color:#e67e22">★★★★☆</td></tr>
+                  <tr><td><strong>和（Tie）</strong></td><td>8:1</td><td class="s-hit">14.36%</td><td class="s-hit">★☆☆☆☆</td></tr>
+                  <tr><td><strong>庄对子</strong></td><td>11:1</td><td class="s-hit">10.36%</td><td class="s-hit">★★☆☆☆</td></tr>
+                  <tr><td><strong>闲对子</strong></td><td>11:1</td><td class="s-hit">10.36%</td><td class="s-hit">★★☆☆☆</td></tr>
+                </table>
+              </div>
+            </div>
+            <div id="bac-strategy" class="tab-pane">
+              <div class="prose">
+                <h2>百家乐投注策略</h2>
+                <div class="highlight">📊 <strong>数学最优策略：始终押庄（Banker）</strong><br>庄的赢率约45.87%，闲约44.63%，庄稍高于闲。扣除5%佣金后，庄仍是庄家优势最低（1.06%）的投注选项。</div>
+                <h3>平注法（Flat Betting）</h3>
+                <p>每局投注相同金额，是最简单的资金管理方式，长期亏损速率最低，适合大多数玩家。</p>
+                <h3>1-3-2-6系统</h3>
+                <p>连赢时按 1→3→2→6 单位增注，连赢4局可获10单位利润，任意一局输即重置为1单位。</p>
+                <table class="strategy-table">
+                  <tr><th>连赢局数</th><th>下注单位</th><th>累计盈亏</th></tr>
+                  <tr><td>第1局赢</td><td>1</td><td class="s-stand">+1</td></tr>
+                  <tr><td>第2局赢</td><td>3</td><td class="s-stand">+4</td></tr>
+                  <tr><td>第3局赢</td><td>2</td><td class="s-stand">+6</td></tr>
+                  <tr><td>第4局赢</td><td>6</td><td class="s-stand">+12</td></tr>
+                </table>
+                <h3>路单解读</h3>
+                <ul><li><strong>大路：</strong>记录每局庄/闲/和结果，红=庄，蓝=闲，绿=和</li><li><strong>小路/眼镜路/曱甴路：</strong>衍生路单，基于大路规律推演</li></ul>
+                <div class="highlight">⚠️ <strong>重要提示：</strong>路单仅反映历史结果，不能预测未来。百家乐每局独立，路单分析纯属娱乐参考。</div>
+                <h3>绝对禁忌</h3>
+                <ul><li>❌ <strong>永不押和（Tie）：</strong>14.36%庄家优势是主要投注的10倍以上</li><li>❌ <strong>马丁格尔（Martingale）无限加倍策略：</strong>极易触及桌限或耗尽资金</li><li>❌ <strong>相信"必赢公式"：</strong>无任何系统可长期稳定战胜百家乐</li></ul>
+              </div>
+            </div>
+            <div id="bac-tips" class="tab-pane">
+              <div class="prose">
+                <h2>百家乐实战心法</h2>
+                <div class="tips-grid">
+                  <div class="tip-card"><div class="tip-num">01</div><p><strong>每场游戏设定预算</strong><br>进场前确定今日预算，亏完即止，切不可翻倍"追回"。</p></div>
+                  <div class="tip-card"><div class="tip-num">02</div><p><strong>优选免佣百家乐</strong><br>部分平台提供无佣百家乐，或庄赢赔率提升至1:1，但庄赢6点赔率减半，需综合评估。</p></div>
+                  <div class="tip-card"><div class="tip-num">03</div><p><strong>控制每局下注节奏</strong><br>不要连续快速下注，每局之间适当停顿，保持清醒判断。</p></div>
+                  <div class="tip-card"><div class="tip-num">04</div><p><strong>设置连胜离场点</strong><br>连赢5局以上，考虑暂时收手，避免"赢了再输回去"的常见陷阱。</p></div>
+                  <div class="tip-card"><div class="tip-num">05</div><p><strong>选择真人荷官游戏</strong><br>真人直播百家乐体验更真实，出牌过程透明可见，建立信任基础。</p></div>
+                  <div class="tip-card"><div class="tip-num">06</div><p><strong>利用迎新优惠</strong><br>在新平台注册时充分利用欢迎奖金，提升初始资金池，但注意查看流水要求。</p></div>
+                </div>
+              </div>
+            </div>
+            <div id="bac-articles" class="tab-pane"><div id="bac-articles-list"></div></div>
+          </div>
+          <div class="sidebar">
+            <div class="ad-slot ad-slot-300x250" style="margin-bottom:16px" id="AD-BAC-SIDE-TOP" onclick="adClick('AD-BAC-SIDE-TOP')">
+              <span class="ad-sponsor-tag">赞助</span>
+              <div class="ad-slot-inner"><div class="ad-label">广告 · 300×250</div><div class="ad-title">🎴 真人百家乐</div><div class="ad-cta">真人荷官 →</div></div>
+            </div>
+            <div class="card" style="margin-bottom:16px">
+              <h4 style="font-family:var(--fd);color:var(--gold);margin-bottom:12px">📈 赔率速查</h4>
+              <div style="font-size:13px;color:var(--txt2);display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;justify-content:space-between"><span>庄赢优势</span><strong class="gold">1.06%</strong></div>
+                <div style="display:flex;justify-content:space-between"><span>闲赢优势</span><strong style="color:var(--green)">1.24%</strong></div>
+                <div style="display:flex;justify-content:space-between"><span>和局优势</span><strong style="color:var(--red)">14.36%</strong></div>
+                <div style="display:flex;justify-content:space-between"><span>庄赢概率</span><strong class="gold">45.87%</strong></div>
+              </div>
+            </div>
+            <div class="ad-slot ad-slot-300x600" id="AD-BAC-SIDE-BOT" onclick="adClick('AD-BAC-SIDE-BOT')">
+              <span class="ad-sponsor-tag">赞助</span>
+              <div class="ad-slot-inner"><div class="ad-label">广告 · 300×600</div><div class="ad-title">💎 百家乐专属平台</div><div class="ad-cta">查看优惠 →</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ad-slot ad-slot-970" style="margin:24px 0" id="AD-BAC-MID" onclick="adClick('AD-BAC-MID')">
+          <span class="ad-sponsor-tag">赞助</span>
+          <div class="ad-slot-inner"><div class="ad-label">广告 · AD-BAC-MID</div><div class="ad-title">🎴 真人百家乐 — 高清直播，专业荷官，极速提款</div><div class="ad-cta">立即游玩 →</div></div>
+        </div>
+        <div class="ad-slot ad-slot-970x250" style="margin-bottom:40px" id="AD-BAC-BOT" onclick="adClick('AD-BAC-BOT')">
+          <span class="ad-sponsor-tag">赞助</span>
+          <div class="ad-slot-inner"><div class="ad-label">广告 · AD-BAC-BOT · 970×250</div><div class="ad-title" style="font-size:18px;font-family:var(--fd)">👑 VIP百家乐私人桌台</div><p style="font-size:13px;color:var(--txt2);margin:8px 0">专属荷官 · 更高限额 · 隐私保障 · 专人服务</p><div class="ad-cta">申请VIP资格 →</div></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /page-baccarat -->
+
+  <!-- ══ TEXAS HOLDEM PAGE ══ -->
+  <div id="page-texas" class="page">
+    <div class="container">
+      <div style="padding-top:24px">
+        <div class="breadcrumb"><a onclick="navigateTo('home')" href="#">首页</a><span class="sep">›</span><span>德州扑克</span></div>
+        <div class="ad-slot ad-slot-728" style="margin-bottom:24px" id="AD-TEX-TOP" onclick="adClick('AD-TEX-TOP')">
+          <span class="ad-sponsor-tag">赞助</span>
+          <div class="ad-slot-inner"><div class="ad-label">广告 · AD-TEX-TOP</div><div class="ad-title">♠ 德州扑克大赛 — 百万奖金等你赢</div><div class="ad-cta">立即参赛 →</div></div>
+        </div>
+        <div class="content-with-sidebar">
+          <div class="main-content">
+            <div class="channel-hero">
+              <div class="channel-hero-inner">
+                <div class="channel-hero-icon">♠</div>
+                <div>
+                  <h1 class="gold-gradient">德州扑克攻略中心</h1>
+                  <div class="subtitle">从新手到高手，系统学习德州扑克策略</div>
+                </div>
+              </div>
+            </div>
+            <div class="tabs-nav">
+              <button class="tab-btn active" onclick="switchTab(this,'tex-rules')">📖 玩法规则</button>
+              <button class="tab-btn" onclick="switchTab(this,'tex-strategy')">🎯 核心策略</button>
+              <button class="tab-btn" onclick="switchTab(this,'tex-tips')">🏆 进阶技巧</button>
+              <button class="tab-btn" onclick="switchTab(this,'tex-articles')">📰 相关文章</button>
+            </div>
+            <div id="tex-rules" class="tab-pane active">
+              <div class="prose">
+                <h2>德州扑克完整玩法</h2>
+                <h3>游戏流程</h3>
+                <ol><li><strong>发底牌（Hole Cards）：</strong>每位玩家获得2张私牌，仅自己可见</li><li><strong>翻牌前（Pre-Flop）：</strong>大小盲注入场，从大盲左侧开始行动</li><li><strong>翻牌（Flop）：</strong>发3张公共牌，第二轮下注</li><li><strong>转牌（Turn）：</strong>发第4张公共牌，第三轮下注</li><li><strong>河牌（River）：</strong>发第5张公共牌，最终下注</li><li><strong>摊牌（Showdown）：</strong>未弃牌玩家比较手牌大小</li></ol>
+                <h3>牌型大小（从高到低）</h3>
+                <table class="strategy-table">
+                  <tr><th>牌型</th><th>说明</th><th>概率</th></tr>
+                  <tr><td><strong class="gold">皇家同花顺</strong></td><td>A-K-Q-J-10 同花色</td><td>0.0032%</td></tr>
+                  <tr><td><strong>同花顺</strong></td><td>5张连续同花色</td><td>0.0279%</td></tr>
+                  <tr><td><strong>四条</strong></td><td>4张相同点数</td><td>0.168%</td></tr>
+                  <tr><td><strong>葫芦</strong></td><td>三条 + 一对</td><td>2.60%</td></tr>
+                  <tr><td><strong>同花</strong></td><td>5张同花色</td><td>3.03%</td></tr>
+                  <tr><td><strong>顺子</strong></td><td>5张连续</td><td>4.62%</td></tr>
+                  <tr><td><strong>三条</strong></td><td>3张相同</td><td>4.83%</td></tr>
+                  <tr><td><strong>两对</strong></td><td>两组对子</td><td>23.5%</td></tr>
+                  <tr><td><strong>一对</strong></td><td>一组对子</td><td>43.8%</td></tr>
+                  <tr><td><strong>高牌</strong></td><td>无任何组合</td><td>17.4%</td></tr>
+                </table>
+              </div>
+            </div>
+            <div id="tex-strategy" class="tab-pane">
+              <div class="prose">
+                <h2>核心策略体系</h2>
+                <h3>起手牌分级</h3>
+                <table class="strategy-table">
+                  <tr><th>强度</th><th>具体牌型</th><th>建议操作</th></tr>
+                  <tr><td class="s-stand"><strong>超强牌</strong></td><td>AA, KK, QQ, AKs</td><td>所有位置加注/3bet</td></tr>
+                  <tr><td class="s-double"><strong>强牌</strong></td><td>JJ, TT, AQs, AKo, KQs</td><td>多数情况加注</td></tr>
+                  <tr><td style="color:#e67e22"><strong>中等牌</strong></td><td>99-77, AJs, AQo, KJs</td><td>中后位加注</td></tr>
+                  <tr><td class="s-hit"><strong>投机牌</strong></td><td>66-22, 同花连牌, Axs</td><td>后位/便宜进入</td></tr>
+                  <tr><td class="s-hit"><strong>弃牌</strong></td><td>其余大多数手牌</td><td>早位果断弃牌</td></tr>
+                </table>
+                <h3>底池赔率计算</h3>
+                <div class="highlight">
+                  <strong>公式：</strong>所需跟注 ÷（底池 + 所需跟注）= 需要的最低赢牌率<br><br>
+                  <strong>示例：</strong>底池$100，对手下注$50，你需跟$50入池<br>
+                  底池赔率 = 50 ÷ (100+50+50) = 25%<br>
+                  若你的赢牌率 ≥ 25%，跟注有利；低于25%，弃牌。
+                </div>
+                <h3>位置优势</h3>
+                <ul><li><strong>庄家位（Button）：</strong>最有利位置，最后行动，信息最多</li><li><strong>截止位（Cut-off）：</strong>仅次于庄家，可开较宽范围</li><li><strong>早位（UTG）：</strong>最不利位置，必须用更强牌</li><li><strong>大小盲：</strong>翻牌前付了钱但位置最差</li></ul>
+              </div>
+            </div>
+            <div id="tex-tips" class="tab-pane">
+              <div class="prose">
+                <h2>进阶技巧与心态</h2>
+                <div class="tips-grid">
+                  <div class="tip-card"><div class="tip-num">01</div><p><strong>范围思维</strong><br>不要只考虑自己的牌，始终思考对手在当前操作下可能持有的所有牌型（范围），并做出针对性决策。</p></div>
+                  <div class="tip-card"><div class="tip-num">02</div><p><strong>平衡诈唬比例</strong><br>纯价值下注容易被读，适当加入合理的诈唬让对手难以判断。强手和诈唬的比例是GTO的核心。</p></div>
+                  <div class="tip-card"><div class="tip-num">03</div><p><strong>防止倾斜（Tilt）</strong><br>输牌后情绪化加注是最大亏损来源。感到倾斜时立即暂停，冷静后再继续。职业选手最重要的技能之一。</p></div>
+                  <div class="tip-card"><div class="tip-num">04</div><p><strong>跟踪记录</strong><br>记录每局胜负与决策，定期复盘发现漏洞。使用Poker Tracker等软件分析自己的数据。</p></div>
+                  <div class="tip-card"><div class="tip-num">05</div><p><strong>选择合适的桌</strong><br>永远坐比自己弱的桌，避免在高手桌练习。赢钱的前提是选对对手。</p></div>
+                  <div class="tip-card"><div class="tip-num">06</div><p><strong>学习GTO基础</strong><br>GTO（博弈论最优）不是必须完美执行，但理解基本原理能让你的策略更难被利用。</p></div>
+                </div>
+              </div>
+            </div>
+            <div id="tex-articles" class="tab-pane"><div id="tex-articles-list"></div></div>
+          </div>
+          <div class="sidebar">
+            <div class="ad-slot ad-slot-300x250" style="margin-bottom:16px" id="AD-TEX-SIDE-TOP" onclick="adClick('AD-TEX-SIDE-TOP')">
+              <span class="ad-sponsor-tag">赞助</span>
+              <div class="ad-slot-inner"><div class="ad-label">广告 · 300×250</div><div class="ad-title">♠ 扑克锦标赛</div><div class="ad-cta">立即参赛 →</div></div>
+            </div>
+            <div class="card" style="margin-bottom:16px">
+              <h4 style="font-family:var(--fd);color:var(--gold);margin-bottom:12px">♠ 手牌概率</h4>
+              <div style="font-size:13px;color:var(--txt2);display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;justify-content:space-between"><span>拿到AA概率</span><strong class="gold">0.45%</strong></div>
+                <div style="display:flex;justify-content:space-between"><span>拿到AK概率</span><strong style="color:var(--green)">1.21%</strong></div>
+                <div style="display:flex;justify-content:space-between"><span>对子概率</span><strong class="gold">5.88%</strong></div>
+                <div style="display:flex;justify-content:space-between"><span>同花起手牌</span><strong style="color:var(--blue)">23.5%</strong></div>
+              </div>
+            </div>
+            <div class="ad-slot ad-slot-300x600" id="AD-TEX-SIDE-BOT" onclick="adClick('AD-TEX-SIDE-BOT')">
+              <span class="ad-sponsor-tag">赞助</span>
+              <div class="ad-slot-inner"><div class="ad-label">广告 · 300×600</div><div class="ad-title">🏆 扑克锦标赛平台</div><div class="ad-cta">查看赛程 →</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ad-slot ad-slot-970" style="margin:24px 0" id="AD-TEX-MID" onclick="adClick('AD-TEX-MID')">
+          <span class="ad-sponsor-tag">赞助</span>
+          <div class="ad-slot-inner"><div class="ad-label">广告 · AD-TEX-MID</div><div class="ad-title">♠ 德州扑克新人训练营 — 专业教练一对一指导</div><div class="ad-cta">免费报名 →</div></div>
+        </div>
+        <div class="ad-slot ad-slot-970x250" style="margin-bottom:40px" id="AD-TEX-BOT" onclick="adClick('AD-TEX-BOT')">
+          <span class="ad-sponsor-tag">赞助</span>
+          <div class="ad-slot-inner"><div class="ad-label">广告 · AD-TEX-BOT · 970×250</div><div class="ad-title" style="font-size:18px;font-family:var(--fd)">🌍 全球最大德州扑克平台</div><p style="font-size:13px;color:var(--txt2);margin:8px 0">每日百万奖池锦标赛 · 现金桌 · 坐下就玩</p><div class="ad-cta">免费注册 →</div></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /page-texas -->
+
+  <!-- FOOTER -->
+  <footer id="site-footer">
+    <div class="container">
+      <div class="rg-notice">⚠️ 博彩可能成瘾，请负责任地参与。18+才能游玩。如需帮助，请联系 GamCare · BeGambleAware · 全国问题赌博帮助热线</div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">BetMaster Pro</div>
+          <p>专业博彩攻略平台，为玩家提供21点、老虎机、百家乐、德州扑克的专业策略分析与游戏建议。本站内容仅供娱乐参考，不构成投资建议。</p>
+        </div>
+        <div class="footer-col">
+          <h4>游戏频道</h4>
+          <ul>
+            <li><a onclick="navigateTo('blackjack')" href="#">🃏 21点攻略</a></li>
+            <li><a onclick="navigateTo('slots')" href="#">🎰 老虎机</a></li>
+            <li><a onclick="navigateTo('baccarat')" href="#">🎴 百家乐</a></li>
+            <li><a onclick="navigateTo('texas')" href="#">♠ 德州扑克</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>关于我们</h4>
+          <ul>
+            <li><a href="#">关于BetMaster</a></li>
+            <li><a href="#">免责声明</a></li>
+            <li><a href="#">隐私政策</a></li>
+            <li><a href="#">联系我们</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>负责任赌博</h4>
+          <ul>
+            <li><a href="#">GamCare</a></li>
+            <li><a href="#">BeGambleAware</a></li>
+            <li><a href="#">自我限制工具</a></li>
+            <li><a href="#">问题赌博帮助</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 BetMaster Pro. All Rights Reserved. 18+ Only. Gamble Responsibly.</p>
+        <p>本网站内容仅供娱乐参考，不构成任何形式的投资或赌博建议。</p>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /frontend-app -->
+
+
+<!-- ════════════════════════════════════
+     ADMIN APP
+════════════════════════════════════ -->
+<div id="admin-app">
+
+  <!-- ADMIN LOGIN -->
+  <div id="admin-login-page">
+    <div class="login-box">
+      <div class="logo">BetMaster Pro</div>
+      <div class="login-sub">管理后台 · 仅限授权人员</div>
+      <div id="login-error" class="login-error hidden">用户名或密码错误</div>
+      <div class="form-group"><label>用户名</label><input type="text" id="login-username" class="form-control" placeholder="admin" value="admin"></div>
+      <div class="form-group"><label>密码</label><input type="password" id="login-password" class="form-control" placeholder="••••••••" value="admin123"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px" onclick="doLogin()">登录后台</button>
+      <p style="font-size:12px;color:var(--txt3);text-align:center;margin-top:16px">默认账号：admin / admin123</p>
+    </div>
+  </div>
+
+  <!-- ADMIN SHELL -->
+  <div id="admin-shell" class="admin-shell hidden">
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-logo">BetMaster Pro<span>管理后台</span></div>
+      <div class="admin-nav-section">
+        <div class="admin-nav-section-title">概览</div>
+        <div class="admin-nav-item active" onclick="adminNav('dashboard')" id="nav-dashboard"><span class="nav-icon">📊</span>仪表盘</div>
+      </div>
+      <div class="admin-nav-section">
+        <div class="admin-nav-section-title">内容管理</div>
+        <div class="admin-nav-item" onclick="adminNav('channels')" id="nav-channels"><span class="nav-icon">📡</span>频道管理</div>
+        <div class="admin-nav-item" onclick="adminNav('articles')" id="nav-articles"><span class="nav-icon">📝</span>文章管理</div>
+      </div>
+      <div class="admin-nav-section">
+        <div class="admin-nav-section-title">广告运营</div>
+        <div class="admin-nav-item" onclick="adminNav('ads')" id="nav-ads"><span class="nav-icon">📢</span>广告管理</div>
+      </div>
+      <div class="admin-nav-section">
+        <div class="admin-nav-section-title">数据分析</div>
+        <div class="admin-nav-item" onclick="adminNav('analytics')" id="nav-analytics"><span class="nav-icon">📈</span>数据统计</div>
+      </div>
+      <div class="admin-sidebar-footer">
+        <div class="admin-user"><strong id="admin-username-display">Admin</strong>超级管理员</div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center" onclick="doLogout()">退出登录</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h2 id="admin-page-title">仪表盘</h2>
+        <div class="admin-topbar-actions">
+          <span style="font-size:12px;color:var(--txt3)" id="admin-datetime"></span>
+          <button class="btn btn-primary btn-sm" onclick="navigateTo('home')">← 前往前台</button>
+        </div>
+      </div>
+      <div class="admin-content">
+
+        <!-- DASHBOARD -->
+        <div id="admin-dashboard" class="admin-section">
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">今日PV</div><div class="kpi-value" id="kpi-pv">12,450</div><div class="kpi-change up">↑ 12.3% 较昨日</div><div class="kpi-icon">👁</div></div>
+            <div class="kpi-card"><div class="kpi-label">今日UV</div><div class="kpi-value" id="kpi-uv">3,820</div><div class="kpi-change up">↑ 8.7%</div><div class="kpi-icon">👥</div></div>
+            <div class="kpi-card"><div class="kpi-label">广告点击</div><div class="kpi-value" id="kpi-clicks">287</div><div class="kpi-change up">↑ 15.2%</div><div class="kpi-icon">🖱</div></div>
+            <div class="kpi-card"><div class="kpi-label">综合CTR</div><div class="kpi-value" id="kpi-ctr">2.31%</div><div class="kpi-change up">↑ 0.3%</div><div class="kpi-icon">📊</div></div>
+          </div>
+          <div class="charts-row">
+            <div class="chart-card"><h3>7日流量趋势</h3><div class="chart-container"><canvas id="chart-traffic"></canvas></div></div>
+            <div class="chart-card"><h3>频道流量分布</h3><div class="chart-container"><canvas id="chart-channels"></canvas></div></div>
+          </div>
+          <div class="admin-table-card">
+            <div class="admin-table-header">
+              <h3>热门文章 TOP 5</h3>
+              <button class="btn btn-outline btn-sm" onclick="adminNav('articles')">查看全部</button>
+            </div>
+            <div class="table-wrap"><table class="data-table" id="dash-articles-table"></table></div>
+          </div>
+        </div>
+
+        <!-- CHANNELS -->
+        <div id="admin-channels" class="admin-section hidden">
+          <div class="admin-table-card">
+            <div class="admin-table-header">
+              <h3>频道列表</h3>
+              <button class="btn btn-primary btn-sm" onclick="openChannelModal()">+ 新建频道</button>
+            </div>
+            <div class="table-wrap"><table class="data-table" id="channels-table"></table></div>
+          </div>
+        </div>
+
+        <!-- ARTICLES -->
+        <div id="admin-articles" class="admin-section hidden">
+          <div class="admin-table-card">
+            <div class="admin-table-header">
+              <h3>文章列表</h3>
+              <div class="admin-table-filters">
+                <input class="search-input" id="article-search" placeholder="搜索文章标题..." oninput="renderArticlesTable()">
+                <select class="form-control" id="article-filter-channel" onchange="renderArticlesTable()" style="width:140px;padding:8px 10px">
+                  <option value="">全部频道</option>
+                  <option value="blackjack">21点</option>
+                  <option value="slots">老虎机</option>
+                  <option value="baccarat">百家乐</option>
+                  <option value="texas">德州扑克</option>
+                </select>
+                <select class="form-control" id="article-filter-status" onchange="renderArticlesTable()" style="width:120px;padding:8px 10px">
+                  <option value="">全部状态</option>
+                  <option value="published">已发布</option>
+                  <option value="draft">草稿</option>
+                </select>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openArticleModal()">+ 发布文章</button>
+            </div>
+            <div class="table-wrap"><table class="data-table" id="articles-table"></table></div>
+          </div>
+        </div>
+
+        <!-- ADS -->
+        <div id="admin-ads" class="admin-section hidden">
+          <!-- Ad Slots Overview -->
+          <div style="margin-bottom:24px">
+            <h3 style="font-family:var(--fd);margin-bottom:16px;font-size:16px">广告位概览</h3>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px" id="ad-slots-overview"></div>
+          </div>
+          <div class="admin-table-card">
+            <div class="admin-table-header">
+              <h3>广告列表</h3>
+              <button class="btn btn-primary btn-sm" onclick="openAdModal()">+ 新建广告</button>
+            </div>
+            <div class="table-wrap"><table class="data-table" id="ads-table"></table></div>
+          </div>
+        </div>
+
+        <!-- ANALYTICS -->
+        <div id="admin-analytics" class="admin-section hidden">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap">
+            <span style="font-size:14px;color:var(--txt2)">时间范围：</span>
+            <button class="btn btn-primary btn-sm" id="period-7d" onclick="setPeriod('7d')">近7天</button>
+            <button class="btn btn-ghost btn-sm" id="period-30d" onclick="setPeriod('30d')">近30天</button>
+            <button class="btn btn-ghost btn-sm" id="period-90d" onclick="setPeriod('90d')">近90天</button>
+          </div>
+          <div class="kpi-grid" style="margin-bottom:24px">
+            <div class="kpi-card"><div class="kpi-label">总PV</div><div class="kpi-value">87,230</div><div class="kpi-change up">↑ 18.5%</div><div class="kpi-icon">👁</div></div>
+            <div class="kpi-card"><div class="kpi-label">总UV</div><div class="kpi-value">26,780</div><div class="kpi-change up">↑ 11.2%</div><div class="kpi-icon">👥</div></div>
+            <div class="kpi-card"><div class="kpi-label">广告总曝光</div><div class="kpi-value">312,500</div><div class="kpi-change up">↑ 9.8%</div><div class="kpi-icon">👁</div></div>
+            <div class="kpi-card"><div class="kpi-label">广告总点击</div><div class="kpi-value">7,218</div><div class="kpi-change up">↑ 21.3%</div><div class="kpi-icon">🖱</div></div>
+          </div>
+          <div class="charts-row" style="margin-bottom:24px">
+            <div class="chart-card"><h3>流量趋势</h3><div class="chart-container"><canvas id="chart-analytics-traffic"></canvas></div></div>
+            <div class="chart-card"><h3>设备分布</h3><div class="chart-container"><canvas id="chart-devices"></canvas></div></div>
+          </div>
+          <div class="charts-row">
+            <div class="chart-card"><h3>广告位点击率</h3><div class="chart-container"><canvas id="chart-ad-ctr"></canvas></div></div>
+            <div class="chart-card"><h3>来源渠道</h3><div class="chart-container"><canvas id="chart-sources"></canvas></div></div>
+          </div>
+        </div>
+
+      </div><!-- /admin-content -->
+    </main>
+  </div><!-- /admin-shell -->
+
+</div><!-- /admin-app -->
+
+
+<script>
+// ═══════════════════════════════════════════
+// STATE & DATA
+// ═══════════════════════════════════════════
+const defaultChannels=[
+  {id:'blackjack',name:'21点攻略',slug:'blackjack',icon:'🃏',isActive:true,sortOrder:1,articleCount:15},
+  {id:'slots',name:'老虎机',slug:'slots',icon:'🎰',isActive:true,sortOrder:2,articleCount:12},
+  {id:'baccarat',name:'百家乐',slug:'baccarat',icon:'🎴',isActive:true,sortOrder:3,articleCount:13},
+  {id:'texas',name:'德州扑克',slug:'texas',icon:'♠',isActive:true,sortOrder:4,articleCount:11}
+];
+
+const defaultArticles=[
+  {id:1,title:'21点基础策略完全指南',channel:'blackjack',status:'published',views:4521,excerpt:'掌握基础策略表，将庄家优势降到最低，系统学习数学最优打法。',date:'2026-04-25',emoji:'🃏'},
+  {id:2,title:'如何选择高RTP老虎机',channel:'slots',status:'published',views:3892,excerpt:'RTP是选择老虎机的核心指标，本文列出最值得游玩的高RTP机器清单。',date:'2026-04-24',emoji:'🎰'},
+  {id:3,title:'百家乐押庄还是押闲？深度对比',channel:'baccarat',status:'published',views:3210,excerpt:'从数学角度彻底分析押庄和押闲的优劣，告诉你最优的投注选择。',date:'2026-04-23',emoji:'🎴'},
+  {id:4,title:'德州扑克起手牌完整排名',channel:'texas',status:'published',views:2875,excerpt:'169种起手牌强弱排名，配合位置策略使用，让你的翻牌前决策更精准。',date:'2026-04-22',emoji:'♠'},
+  {id:5,title:'老虎机资金管理：永不爆仓的技巧',channel:'slots',status:'published',views:2654,excerpt:'科学的资金分配方法，让你在老虎机游戏中最大化游戏时间和乐趣。',date:'2026-04-21',emoji:'💰'},
+  {id:6,title:'21点计牌法入门：Hi-Lo系统',channel:'blackjack',status:'published',views:2341,excerpt:'Hi-Lo计牌系统是最常用的计牌技术，本文从零开始教你如何掌握。',date:'2026-04-20',emoji:'🃏'},
+  {id:7,title:'百家乐路单解读：大路与小路',channel:'baccarat',status:'draft',views:0,excerpt:'路单是百家乐的独特文化，了解各类路单的含义与使用方法。',date:'2026-04-19',emoji:'🎴'},
+  {id:8,title:'德州扑克底池赔率计算器',channel:'texas',status:'published',views:1987,excerpt:'掌握底池赔率计算，让每一个跟注/弃牌决策都有数学依据。',date:'2026-04-18',emoji:'♠'}
+];
+
+const defaultAds=[
+  {id:1,name:'GrandCasino首页顶横幅',slotId:'AD-HOME-TOP',destinationUrl:'https://grandcasino.example.com',isActive:true,clicks:1230,impressions:56800,utmCampaign:'homepage_top'},
+  {id:2,name:'RoyalBet侧边栏600',slotId:'AD-HOME-SIDE',destinationUrl:'https://royalbet.example.com',isActive:true,clicks:876,impressions:45200,utmCampaign:'home_sidebar'},
+  {id:3,name:'DiamondPlay百家乐顶部',slotId:'AD-BAC-TOP',destinationUrl:'https://diamondplay.example.com',isActive:true,clicks:654,impressions:28900,utmCampaign:'bac_top'},
+  {id:4,name:'PokerStars德州顶部',slotId:'AD-TEX-TOP',destinationUrl:'https://pokerstars.example.com',isActive:false,clicks:432,impressions:21000,utmCampaign:'tex_top'},
+  {id:5,name:'SlotPlanet老虎机侧边',slotId:'AD-SLOTS-SIDE-TOP',destinationUrl:'https://slotplanet.example.com',isActive:true,clicks:398,impressions:18700,utmCampaign:'slots_side'}
+];
+
+const State={
+  currentPage:'home',
+  isAdminLoggedIn:false,
+  adClicks:{},
+  adClickPrevented:{},
+  channels:[...defaultChannels],
+  articles:[...defaultArticles],
+  ads:[...defaultAds],
+  init(){
+    try{
+      const sc=localStorage.getItem('bm_channels');if(sc)this.channels=JSON.parse(sc);
+      const sa=localStorage.getItem('bm_articles');if(sa)this.articles=JSON.parse(sa);
+      const sad=localStorage.getItem('bm_ads');if(sad)this.ads=JSON.parse(sad);
+      const ac=localStorage.getItem('bm_adclicks');if(ac)this.adClicks=JSON.parse(ac);
+      const li=localStorage.getItem('bm_loggedin');if(li)this.isAdminLoggedIn=li==='true';
+    }catch(e){}
+  },
+  save(){
+    localStorage.setItem('bm_channels',JSON.stringify(this.channels));
+    localStorage.setItem('bm_articles',JSON.stringify(this.articles));
+    localStorage.setItem('bm_ads',JSON.stringify(this.ads));
+    localStorage.setItem('bm_adclicks',JSON.stringify(this.adClicks));
+  }
+};
+
+// ═══════════════════════════════════════════
+// ROUTING
+// ═══════════════════════════════════════════
+function navigateTo(page){
+  State.currentPage=page;
+  const isAdmin=page.startsWith('admin');
+  document.getElementById('frontend-app').style.display=isAdmin?'none':'block';
+  document.getElementById('admin-app').style.display=isAdmin?'block':'none';
+
+  if(isAdmin){
+    if(page==='admin-login'||!State.isAdminLoggedIn){
+      document.getElementById('admin-login-page').style.display='flex';
+      document.getElementById('admin-shell').classList.add('hidden');
+    } else {
+      document.getElementById('admin-login-page').style.display='none';
+      document.getElementById('admin-shell').classList.remove('hidden');
+      const sect=page.replace('admin-','');
+      adminNav(sect||'dashboard');
+    }
+    return;
+  }
+
+  // Frontend pages
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('page-'+page);
+  if(pg){
+    pg.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  // Update nav active state
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  const pageMap={home:'首页',blackjack:'21点',slots:'老虎机',baccarat:'百家乐',texas:'德州扑克'};
+
+  // Load dynamic articles for channel pages
+  if(page==='home') renderHomeArticles();
+  if(page==='blackjack') renderChannelArticles('blackjack','bj-articles-list');
+  if(page==='slots') renderChannelArticles('slots','slots-articles-list');
+  if(page==='baccarat') renderChannelArticles('baccarat','bac-articles-list');
+  if(page==='texas') renderChannelArticles('texas','tex-articles-list');
+}
+
+function adminNav(section){
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.add('hidden'));
+  document.querySelectorAll('.admin-nav-item').forEach(n=>n.classList.remove('active'));
+  const sec=document.getElementById('admin-'+section);
+  if(sec)sec.classList.remove('hidden');
+  const nav=document.getElementById('nav-'+section);
+  if(nav)nav.classList.add('active');
+  const titles={dashboard:'仪表盘',channels:'频道管理',articles:'文章管理',ads:'广告管理',analytics:'数据统计'};
+  document.getElementById('admin-page-title').textContent=titles[section]||section;
+  // Render section data
+  if(section==='dashboard') renderDashboard();
+  if(section==='channels') renderChannelsTable();
+  if(section==='articles') renderArticlesTable();
+  if(section==='ads'){renderAdSlotsOverview();renderAdsTable();}
+  if(section==='analytics') setTimeout(initAnalyticsCharts,100);
+}
+
+// ═══════════════════════════════════════════
+// AGE VERIFICATION
+// ═══════════════════════════════════════════
+function confirmAge(isAdult){
+  document.getElementById('age-modal').classList.remove('active');
+  if(!isAdult){
+    document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;color:#888;font-size:18px;background:#000">本网站仅适合18岁以上成年人访问。</div>';
+  }else{
+    localStorage.setItem('bm_age_verified','true');
+  }
+}
+
+// ═══════════════════════════════════════════
+// AD SYSTEM
+// ═══════════════════════════════════════════
+function adClick(slotId){
+  // Find matching ad
+  const ad=State.ads.find(a=>a.slotId===slotId&&a.isActive);
+  const now=Date.now();
+  // Throttle clicks (same slot, same session: 60s)
+  if(State.adClickPrevented[slotId]&&now-State.adClickPrevented[slotId]<60000) return;
+  State.adClickPrevented[slotId]=now;
+  // Track
+  if(!State.adClicks[slotId]) State.adClicks[slotId]=0;
+  State.adClicks[slotId]++;
+  if(ad) ad.clicks++;
+  State.save();
+  // Redirect
+  const url=ad?ad.destinationUrl:'#';
+  const params=new URLSearchParams({utm_source:'betmaster',utm_medium:'banner',utm_campaign:ad?ad.utmCampaign:'default',utm_content:slotId,ref:'betmaster'});
+  showToast('正在跳转至合作平台...','info');
+  setTimeout(()=>{
+    if(url!=='#') window.open(url+'?'+params.toString(),'_blank');
+  },400);
+}
+
+// ═══════════════════════════════════════════
+// RENDER ARTICLES
+// ═══════════════════════════════════════════
+const CHANNEL_NAMES={blackjack:'🃏 21点',slots:'🎰 老虎机',baccarat:'🎴 百家乐',texas:'♠ 德州扑克'};
+
+function articleCardHTML(a){
+  return `<div class="article-card" onclick="showArticleDetail(${a.id})">
+    <div class="ac-thumb">${a.emoji||'📄'}</div>
+    <div class="ac-body">
+      <div class="ac-channel">${CHANNEL_NAMES[a.channel]||a.channel}</div>
+      <div class="ac-title">${a.title}</div>
+      <div class="ac-excerpt">${a.excerpt}</div>
+    </div>
+    <div class="ac-meta"><span>${a.date||''}</span><span>👁 ${(a.views||0).toLocaleString()}</span></div>
+  </div>`;
+}
+
+function renderHomeArticles(){
+  const el=document.getElementById('home-articles-grid');
+  if(!el)return;
+  const published=State.articles.filter(a=>a.status==='published').slice(0,6);
+  el.innerHTML=published.map(articleCardHTML).join('');
+}
+
+function renderChannelArticles(channel,containerId){
+  const el=document.getElementById(containerId);
+  if(!el)return;
+  const arts=State.articles.filter(a=>a.channel===channel&&a.status==='published');
+  if(!arts.length){el.innerHTML='<p style="color:var(--txt3);padding:20px">暂无文章</p>';return;}
+  el.innerHTML=`<div class="articles-grid" style="margin-top:0">${arts.map(articleCardHTML).join('')}</div>`;
+}
+
+function showArticleDetail(id){
+  const a=State.articles.find(x=>x.id===id);
+  if(!a)return;
+  a.views=(a.views||0)+1;State.save();
+  openModal(a.title,`
+    <div class="prose">
+      <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+        <span class="badge badge-gold">${CHANNEL_NAMES[a.channel]||a.channel}</span>
+        <span class="badge badge-gray">${a.date||''}</span>
+        <span class="badge badge-gray">👁 ${a.views.toLocaleString()}</span>
+      </div>
+      <p style="font-size:16px;line-height:1.8;color:var(--txt)">${a.excerpt}</p>
+      <p style="margin-top:16px;line-height:1.8;color:var(--txt2)">本文详细介绍了${a.title}的核心内容与实战要点。掌握本文技巧，结合频道内其他攻略文章，系统提升游戏水平。</p>
+      <div class="highlight" style="margin-top:20px">💡 <strong>学以致用：</strong>请在了解策略后，在合规平台以小注验证所学内容，切记理性对待胜负。</div>
+    </div>
+  `,[{label:'关闭',class:'btn-ghost',action:'closeModal()'}]);
+}
+
+// ═══════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════
+function switchTab(btn,tabId){
+  const parent=btn.closest('.main-content')||btn.closest('.admin-section');
+  parent.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  parent.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  const pane=document.getElementById(tabId);
+  if(pane)pane.classList.add('active');
+}
+
+// ═══════════════════════════════════════════
+// ADMIN: LOGIN
+// ═══════════════════════════════════════════
+function doLogin(){
+  const u=document.getElementById('login-username').value;
+  const p=document.getElementById('login-password').value;
+  if(u==='admin'&&p==='admin123'){
+    State.isAdminLoggedIn=true;
+    localStorage.setItem('bm_loggedin','true');
+    document.getElementById('admin-username-display').textContent=u;
+    document.getElementById('admin-login-page').style.display='none';
+    document.getElementById('admin-shell').classList.remove('hidden');
+    adminNav('dashboard');
+    showToast('登录成功！欢迎回来','success');
+  }else{
+    document.getElementById('login-error').classList.remove('hidden');
+  }
+}
+
+function doLogout(){
+  State.isAdminLoggedIn=false;
+  localStorage.removeItem('bm_loggedin');
+  document.getElementById('admin-login-page').style.display='flex';
+  document.getElementById('admin-shell').classList.add('hidden');
+  showToast('已安全退出','info');
+}
+
+// ═══════════════════════════════════════════
+// ADMIN: DASHBOARD
+// ═══════════════════════════════════════════
+let trafficChart=null,channelChart=null;
+function renderDashboard(){
+  // KPI from ad data
+  const totalClicks=State.ads.reduce((s,a)=>s+a.clicks,0);
+  const totalImp=State.ads.reduce((s,a)=>s+a.impressions,0);
+  document.getElementById('kpi-clicks').textContent=totalClicks.toLocaleString();
+  document.getElementById('kpi-ctr').textContent=totalImp>0?(totalClicks/totalImp*100).toFixed(2)+'%':'0%';
+
+  // Top articles table
+  const top=State.articles.filter(a=>a.status==='published').sort((a,b)=>b.views-a.views).slice(0,5);
+  const t=document.getElementById('dash-articles-table');
+  t.innerHTML=`<thead><tr><th>#</th><th>文章标题</th><th>频道</th><th>浏览量</th><th>发布日期</th></tr></thead>
+  <tbody>${top.map((a,i)=>`<tr><td>${i+1}</td><td><strong>${a.title}</strong></td><td><span class="badge badge-gold">${CHANNEL_NAMES[a.channel]||a.channel}</span></td><td>👁 ${(a.views||0).toLocaleString()}</td><td>${a.date||'-'}</td></tr>`).join('')}</tbody>`;
+
+  // Charts
+  setTimeout(()=>{
+    const tctx=document.getElementById('chart-traffic');
+    const cctx=document.getElementById('chart-channels');
+    if(!tctx||!cctx)return;
+    if(trafficChart)trafficChart.destroy();
+    if(channelChart)channelChart.destroy();
+    const chartDefaults={color:'rgba(240,240,240,.7)',borderColor:'rgba(212,175,55,.2)'};
+    Chart.defaults.color='rgba(240,240,240,.7)';
+    Chart.defaults.borderColor='rgba(212,175,55,.15)';
+    trafficChart=new Chart(tctx,{type:'line',data:{
+      labels:['4/22','4/23','4/24','4/25','4/26','4/27','4/28'],
+      datasets:[
+        {label:'PV',data:[8200,9400,10100,11200,10800,12100,12450],borderColor:'#D4AF37',backgroundColor:'rgba(212,175,55,.1)',tension:.4,fill:true,pointBackgroundColor:'#D4AF37'},
+        {label:'UV',data:[2800,3100,3400,3700,3600,3900,3820],borderColor:'#27AE60',backgroundColor:'rgba(39,174,96,.05)',tension:.4,fill:true,pointBackgroundColor:'#27AE60'}
+      ]
+    },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#aaa'}}},scales:{x:{grid:{color:'rgba(212,175,55,.08)'}},y:{grid:{color:'rgba(212,175,55,.08)'}}}}});
+
+    const chData=State.channels.map(c=>State.articles.filter(a=>a.channel===c.id).reduce((s,a)=>s+(a.views||0),0));
+    channelChart=new Chart(cctx,{type:'doughnut',data:{
+      labels:State.channels.map(c=>c.name),
+      datasets:[{data:chData,backgroundColor:['#D4AF37','#C0392B','#2980B9','#27AE60'],borderColor:'#181818',borderWidth:3}]
+    },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#aaa',padding:10}}}}});
+  },150);
+}
+
+// ═══════════════════════════════════════════
+// ADMIN: CHANNELS
+// ═══════════════════════════════════════════
+function renderChannelsTable(){
+  const t=document.getElementById('channels-table');
+  t.innerHTML=`<thead><tr><th>图标</th><th>频道名称</th><th>Slug</th><th>文章数</th><th>状态</th><th>排序</th><th>操作</th></tr></thead>
+  <tbody>${State.channels.map(c=>`<tr>
+    <td style="font-size:24px">${c.icon}</td>
+    <td><strong>${c.name}</strong></td>
+    <td><code style="color:var(--gold);background:var(--bg4);padding:2px 8px;border-radius:4px">${c.slug}</code></td>
+    <td>${c.articleCount||0}</td>
+    <td><label class="toggle"><input type="checkbox" ${c.isActive?'checked':''} onchange="toggleChannel('${c.id}',this.checked)"><span class="toggle-slider"></span></label></td>
+    <td>${c.sortOrder}</td>
+    <td style="display:flex;gap:6px;align-items:center">
+      <button class="btn btn-outline btn-xs" onclick="openChannelModal('${c.id}')">编辑</button>
+      <button class="btn btn-danger btn-xs" onclick="deleteChannel('${c.id}')">删除</button>
+    </td>
+  </tr>`).join('')}</tbody>`;
+}
+
+function toggleChannel(id,val){
+  const c=State.channels.find(x=>x.id===id);if(c){c.isActive=val;State.save();}
+  showToast(`频道已${val?'启用':'禁用'}`,'success');
+}
+
+function openChannelModal(id){
+  const c=id?State.channels.find(x=>x.id===id):null;
+  openModal(c?'编辑频道':'新建频道',`
+    <div class="form-group"><label>频道名称</label><input class="form-control" id="ch-name" value="${c?c.name:''}"></div>
+    <div class="form-group"><label>Slug（URL路径）</label><input class="form-control" id="ch-slug" value="${c?c.slug:''}" placeholder="如 blackjack"></div>
+    <div class="form-group"><label>图标（Emoji）</label><input class="form-control" id="ch-icon" value="${c?c.icon:''}" placeholder="如 🃏"></div>
+    <div class="form-group"><label>排序权重</label><input type="number" class="form-control" id="ch-sort" value="${c?c.sortOrder:99}"></div>
+  `,[
+    {label:'取消',class:'btn-ghost',action:'closeModal()'},
+    {label:c?'保存更改':'创建频道',class:'btn-primary',action:`saveChannel('${id||''}')`}
+  ]);
+}
+
+function saveChannel(id){
+  const name=document.getElementById('ch-name').value.trim();
+  const slug=document.getElementById('ch-slug').value.trim();
+  const icon=document.getElementById('ch-icon').value.trim();
+  const sort=parseInt(document.getElementById('ch-sort').value)||99;
+  if(!name||!slug){showToast('请填写名称和Slug','error');return;}
+  if(id){
+    const c=State.channels.find(x=>x.id===id);
+    if(c){c.name=name;c.slug=slug;c.icon=icon;c.sortOrder=sort;}
+  }else{
+    State.channels.push({id:slug,name,slug,icon,isActive:true,sortOrder:sort,articleCount:0});
+  }
+  State.save();closeModal();renderChannelsTable();
+  showToast(id?'频道已更新':'频道已创建','success');
+}
+
+function deleteChannel(id){
+  if(!confirm('确定删除此频道？该操作不可恢复。'))return;
+  State.channels=State.channels.filter(c=>c.id!==id);
+  State.save();renderChannelsTable();
+  showToast('频道已删除','success');
+}
+
+// ═══════════════════════════════════════════
+// ADMIN: ARTICLES
+// ═══════════════════════════════════════════
+function renderArticlesTable(){
+  const search=(document.getElementById('article-search')||{}).value||'';
+  const filterCh=(document.getElementById('article-filter-channel')||{}).value||'';
+  const filterSt=(document.getElementById('article-filter-status')||{}).value||'';
+  let arts=State.articles;
+  if(search)arts=arts.filter(a=>a.title.toLowerCase().includes(search.toLowerCase()));
+  if(filterCh)arts=arts.filter(a=>a.channel===filterCh);
+  if(filterSt)arts=arts.filter(a=>a.status===filterSt);
+  const t=document.getElementById('articles-table');
+  t.innerHTML=`<thead><tr><th>ID</th><th>标题</th><th>频道</th><th>状态</th><th>浏览量</th><th>发布日期</th><th>操作</th></tr></thead>
+  <tbody>${arts.map(a=>`<tr>
+    <td>${a.id}</td>
+    <td><strong>${a.emoji||'📄'} ${a.title}</strong></td>
+    <td><span class="badge badge-gold">${CHANNEL_NAMES[a.channel]||a.channel}</span></td>
+    <td><span class="badge ${a.status==='published'?'badge-green':'badge-gray'}">${a.status==='published'?'已发布':'草稿'}</span></td>
+    <td>👁 ${(a.views||0).toLocaleString()}</td>
+    <td>${a.date||'-'}</td>
+    <td style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <button class="btn btn-outline btn-xs" onclick="openArticleModal(${a.id})">编辑</button>
+      <button class="btn btn-xs ${a.status==='published'?'btn-ghost':'btn-green'}" onclick="toggleArticleStatus(${a.id})">${a.status==='published'?'下架':'发布'}</button>
+      <button class="btn btn-danger btn-xs" onclick="deleteArticle(${a.id})">删除</button>
+    </td>
+  </tr>`).join('')}</tbody>`;
+}
+
+function openArticleModal(id){
+  const a=id?State.articles.find(x=>x.id===id):null;
+  openModal(a?'编辑文章':'发布文章',`
+    <div class="form-group"><label>文章标题</label><input class="form-control" id="art-title" value="${a?escHtml(a.title):''}" placeholder="输入文章标题..."></div>
+    <div class="form-group"><label>所属频道</label>
+      <select class="form-control" id="art-channel">
+        <option value="blackjack" ${a&&a.channel==='blackjack'?'selected':''}>🃏 21点</option>
+        <option value="slots" ${a&&a.channel==='slots'?'selected':''}>🎰 老虎机</option>
+        <option value="baccarat" ${a&&a.channel==='baccarat'?'selected':''}>🎴 百家乐</option>
+        <option value="texas" ${a&&a.channel==='texas'?'selected':''}>♠ 德州扑克</option>
+      </select>
+    </div>
+    <div class="form-group"><label>文章图标</label><input class="form-control" id="art-emoji" value="${a?a.emoji||'📄':'📄'}" placeholder="Emoji图标"></div>
+    <div class="form-group"><label>文章摘要</label><textarea class="form-control" id="art-excerpt" style="min-height:80px">${a?escHtml(a.excerpt||''):''}</textarea></div>
+    <div class="form-group"><label>发布日期</label><input type="date" class="form-control" id="art-date" value="${a?a.date:new Date().toISOString().split('T')[0]}"></div>
+    <div class="form-group">
+      <label>状态</label>
+      <select class="form-control" id="art-status">
+        <option value="published" ${!a||a.status==='published'?'selected':''}>已发布</option>
+        <option value="draft" ${a&&a.status==='draft'?'selected':''}>草稿</option>
+      </select>
+    </div>
+  `,[
+    {label:'取消',class:'btn-ghost',action:'closeModal()'},
+    {label:a?'保存更改':'发布文章',class:'btn-primary',action:`saveArticle(${id||0})`}
+  ]);
+}
+
+function saveArticle(id){
+  const title=document.getElementById('art-title').value.trim();
+  if(!title){showToast('请填写文章标题','error');return;}
+  const data={
+    title,
+    channel:document.getElementById('art-channel').value,
+    emoji:document.getElementById('art-emoji').value||'📄',
+    excerpt:document.getElementById('art-excerpt').value.trim(),
+    date:document.getElementById('art-date').value,
+    status:document.getElementById('art-status').value
+  };
+  if(id){
+    const a=State.articles.find(x=>x.id===id);
+    if(a)Object.assign(a,data);
+  }else{
+    const newId=Math.max(0,...State.articles.map(a=>a.id))+1;
+    State.articles.unshift({id:newId,views:0,...data});
+  }
+  State.save();closeModal();renderArticlesTable();
+  showToast(id?'文章已更新':'文章已发布','success');
+}
+
+function toggleArticleStatus(id){
+  const a=State.articles.find(x=>x.id===id);
+  if(a){a.status=a.status==='published'?'draft':'published';if(a.status==='published'&&!a.date)a.date=new Date().toISOString().split('T')[0];}
+  State.save();renderArticlesTable();
+  showToast('文章状态已更新','success');
+}
+
+function deleteArticle(id){
+  if(!confirm('确定删除此文章？'))return;
+  State.articles=State.articles.filter(a=>a.id!==id);
+  State.save();renderArticlesTable();showToast('文章已删除','success');
+}
+
+// ═══════════════════════════════════════════
+// ADMIN: ADS
+// ═══════════════════════════════════════════
+const AD_SLOTS=[
+  {id:'AD-HOME-TOP',name:'首页顶横幅',size:'728×90',channel:'首页'},
+  {id:'AD-HOME-SIDE',name:'首页右侧栏',size:'300×600',channel:'首页'},
+  {id:'AD-HOME-MID',name:'首页中横幅',size:'970×90',channel:'首页'},
+  {id:'AD-HOME-BOT',name:'首页底部',size:'970×250',channel:'首页'},
+  {id:'AD-BJ-TOP',name:'21点顶横幅',size:'728×90',channel:'21点'},
+  {id:'AD-BJ-SIDE-TOP',name:'21点侧边上',size:'300×250',channel:'21点'},
+  {id:'AD-BJ-SIDE-BOT',name:'21点侧边下',size:'300×600',channel:'21点'},
+  {id:'AD-BJ-MID',name:'21点中横幅',size:'970×90',channel:'21点'},
+  {id:'AD-BJ-BOT',name:'21点底部',size:'970×250',channel:'21点'},
+  {id:'AD-SLOTS-TOP',name:'老虎机顶横幅',size:'728×90',channel:'老虎机'},
+  {id:'AD-SLOTS-SIDE-TOP',name:'老虎机侧边上',size:'300×250',channel:'老虎机'},
+  {id:'AD-SLOTS-SIDE-BOT',name:'老虎机侧边下',size:'300×600',channel:'老虎机'},
+  {id:'AD-SLOTS-MID',name:'老虎机中横幅',size:'970×90',channel:'老虎机'},
+  {id:'AD-SLOTS-BOT',name:'老虎机底部',size:'970×250',channel:'老虎机'},
+  {id:'AD-BAC-TOP',name:'百家乐顶横幅',size:'728×90',channel:'百家乐'},
+  {id:'AD-BAC-SIDE-TOP',name:'百家乐侧边上',size:'300×250',channel:'百家乐'},
+  {id:'AD-BAC-SIDE-BOT',name:'百家乐侧边下',size:'300×600',channel:'百家乐'},
+  {id:'AD-BAC-MID',name:'百家乐中横幅',size:'970×90',channel:'百家乐'},
+  {id:'AD-BAC-BOT',name:'百家乐底部',size:'970×250',channel:'百家乐'},
+  {id:'AD-TEX-TOP',name:'德州扑克顶横幅',size:'728×90',channel:'德州扑克'},
+  {id:'AD-TEX-SIDE-TOP',name:'德州扑克侧边上',size:'300×250',channel:'德州扑克'},
+  {id:'AD-TEX-SIDE-BOT',name:'德州扑克侧边下',size:'300×600',channel:'德州扑克'},
+  {id:'AD-TEX-MID',name:'德州扑克中横幅',size:'970×90',channel:'德州扑克'},
+  {id:'AD-TEX-BOT',name:'德州扑克底部',size:'970×250',channel:'德州扑克'}
+];
+
+function renderAdSlotsOverview(){
+  const channels=['首页','21点','老虎机','百家乐','德州扑克'];
+  const el=document.getElementById('ad-slots-overview');
+  el.innerHTML=channels.map(ch=>{
+    const slots=AD_SLOTS.filter(s=>s.channel===ch);
+    const active=slots.filter(s=>State.ads.some(a=>a.slotId===s.id&&a.isActive)).length;
+    const totalClicks=State.ads.filter(a=>slots.some(s=>s.id===a.slotId)).reduce((s,a)=>s+a.clicks,0);
+    const totalImp=State.ads.filter(a=>slots.some(s=>s.id===a.slotId)).reduce((s,a)=>s+a.impressions,0);
+    const ctr=totalImp>0?(totalClicks/totalImp*100).toFixed(2)+'%':'—';
+    return `<div class="card" style="padding:16px">
+      <div style="font-size:13px;font-weight:700;color:var(--txt);margin-bottom:8px">${ch}</div>
+      <div style="font-size:11px;color:var(--txt3);margin-bottom:6px">${slots.length}个广告位 · ${active}个已配置</div>
+      <div style="font-size:20px;font-weight:700;color:var(--gold);font-family:var(--fd)">${ctr}</div>
+      <div style="font-size:11px;color:var(--txt3);margin-top:4px">综合点击率</div>
+    </div>`;
+  }).join('');
+}
+
+function renderAdsTable(){
+  const t=document.getElementById('ads-table');
+  t.innerHTML=`<thead><tr><th>名称</th><th>广告位</th><th>目标URL</th><th>状态</th><th>曝光</th><th>点击</th><th>CTR</th><th>操作</th></tr></thead>
+  <tbody>${State.ads.map(a=>{
+    const ctr=a.impressions>0?(a.clicks/a.impressions*100).toFixed(2)+'%':'—';
+    const slot=AD_SLOTS.find(s=>s.id===a.slotId);
+    return `<tr>
+      <td><strong>${a.name}</strong></td>
+      <td><code style="color:var(--gold);font-size:11px;background:var(--bg4);padding:2px 6px;border-radius:3px">${a.slotId}</code><br><span style="font-size:11px;color:var(--txt3)">${slot?slot.size:''}</span></td>
+      <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="${a.destinationUrl}" target="_blank" style="color:var(--txt2);font-size:12px">${a.destinationUrl}</a></td>
+      <td><label class="toggle"><input type="checkbox" ${a.isActive?'checked':''} onchange="toggleAd(${a.id},this.checked)"><span class="toggle-slider"></span></label></td>
+      <td>${a.impressions.toLocaleString()}</td>
+      <td>${a.clicks.toLocaleString()}</td>
+      <td class="${parseFloat(ctr)>2?'s-stand':''}">${ctr}</td>
+      <td style="display:flex;gap:6px">
+        <button class="btn btn-outline btn-xs" onclick="openAdModal(${a.id})">编辑</button>
+        <button class="btn btn-danger btn-xs" onclick="deleteAd(${a.id})">删除</button>
+      </td>
+    </tr>`;
+  }).join('')}</tbody>`;
+}
+
+function toggleAd(id,val){
+  const a=State.ads.find(x=>x.id===id);if(a){a.isActive=val;State.save();}
+  showToast(`广告已${val?'启用':'停用'}`,'success');
+}
+
+function openAdModal(id){
+  const a=id?State.ads.find(x=>x.id===id):null;
+  const slotOpts=AD_SLOTS.map(s=>`<option value="${s.id}" ${a&&a.slotId===s.id?'selected':''}>${s.id} (${s.name} · ${s.size})</option>`).join('');
+  openModal(a?'编辑广告':'新建广告',`
+    <div class="form-group"><label>广告名称（内部管理用）</label><input class="form-control" id="ad-name" value="${a?escHtml(a.name):''}" placeholder="如：Bet365首页顶横幅"></div>
+    <div class="form-group"><label>广告位</label><select class="form-control" id="ad-slot">${slotOpts}</select></div>
+    <div class="form-group"><label>目标跳转URL</label><input class="form-control" id="ad-url" value="${a?a.destinationUrl:''}" placeholder="https://partner-casino.com"></div>
+    <div class="form-group"><label>UTM Campaign（追踪标识）</label><input class="form-control" id="ad-campaign" value="${a?a.utmCampaign:''}" placeholder="如：homepage_top_april"></div>
+    <div class="form-group"><label>广告图片URL（可选）</label><input class="form-control" id="ad-image" value="${a&&a.imageUrl?a.imageUrl:''}" placeholder="留空则使用默认样式"></div>
+    <div class="form-group" style="display:flex;align-items:center;gap:12px"><label style="margin:0">启用状态</label><label class="toggle"><input type="checkbox" id="ad-active" ${!a||a.isActive?'checked':''}><span class="toggle-slider"></span></label></div>
+  `,[
+    {label:'取消',class:'btn-ghost',action:'closeModal()'},
+    {label:a?'保存更改':'创建广告',class:'btn-primary',action:`saveAd(${id||0})`}
+  ]);
+}
+
+function saveAd(id){
+  const name=document.getElementById('ad-name').value.trim();
+  const url=document.getElementById('ad-url').value.trim();
+  if(!name||!url){showToast('请填写广告名称和目标URL','error');return;}
+  const data={
+    name,
+    slotId:document.getElementById('ad-slot').value,
+    destinationUrl:url,
+    utmCampaign:document.getElementById('ad-campaign').value.trim()||'default',
+    imageUrl:document.getElementById('ad-image').value.trim(),
+    isActive:document.getElementById('ad-active').checked
+  };
+  if(id){
+    const a=State.ads.find(x=>x.id===id);
+    if(a)Object.assign(a,data);
+  }else{
+    const newId=Math.max(0,...State.ads.map(a=>a.id))+1;
+    State.ads.push({id:newId,clicks:0,impressions:0,...data});
+  }
+  State.save();closeModal();renderAdSlotsOverview();renderAdsTable();
+  showToast(id?'广告已更新':'广告已创建','success');
+}
+
+function deleteAd(id){
+  if(!confirm('确定删除此广告？'))return;
+  State.ads=State.ads.filter(a=>a.id!==id);
+  State.save();renderAdSlotsOverview();renderAdsTable();showToast('广告已删除','success');
+}
+
+// ═══════════════════════════════════════════
+// ADMIN: ANALYTICS CHARTS
+// ═══════════════════════════════════════════
+let analyticsCharts=[];
+function setPeriod(p){
+  ['7d','30d','90d'].forEach(x=>{
+    document.getElementById('period-'+x).className='btn btn-ghost btn-sm';
+  });
+  document.getElementById('period-'+p).className='btn btn-primary btn-sm';
+  initAnalyticsCharts(p);
+}
+
+function initAnalyticsCharts(period='7d'){
+  analyticsCharts.forEach(c=>c.destroy());
+  analyticsCharts=[];
+  Chart.defaults.color='rgba(240,240,240,.7)';
+  Chart.defaults.borderColor='rgba(212,175,55,.15)';
+
+  const days=period==='7d'?7:period==='30d'?30:90;
+  const labels=Array.from({length:Math.min(days,14)},(_,i)=>{
+    const d=new Date();d.setDate(d.getDate()-Math.min(days,14)+i+1);
+    return `${d.getMonth()+1}/${d.getDate()}`;
+  });
+  const pv=labels.map(()=>Math.floor(8000+Math.random()*6000));
+  const uv=labels.map((_,i)=>Math.floor(pv[i]*0.3+Math.random()*500));
+
+  const c1=new Chart(document.getElementById('chart-analytics-traffic'),{type:'line',data:{
+    labels,datasets:[
+      {label:'PV',data:pv,borderColor:'#D4AF37',backgroundColor:'rgba(212,175,55,.1)',tension:.4,fill:true},
+      {label:'UV',data:uv,borderColor:'#27AE60',backgroundColor:'rgba(39,174,96,.05)',tension:.4,fill:true}
+    ]
+  },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#aaa'}}},scales:{x:{grid:{color:'rgba(212,175,55,.06)'}},y:{grid:{color:'rgba(212,175,55,.06)'}}}}});
+
+  const c2=new Chart(document.getElementById('chart-devices'),{type:'doughnut',data:{
+    labels:['桌面端','移动端','平板'],
+    datasets:[{data:[58,35,7],backgroundColor:['#D4AF37','#C0392B','#2980B9'],borderColor:'#181818',borderWidth:3}]
+  },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#aaa'}}}}});
+
+  const topSlots=AD_SLOTS.slice(0,6);
+  const ctrs=topSlots.map(s=>{
+    const a=State.ads.find(x=>x.slotId===s.id);
+    return a&&a.impressions>0?(a.clicks/a.impressions*100).toFixed(2):0;
+  });
+  const c3=new Chart(document.getElementById('chart-ad-ctr'),{type:'bar',data:{
+    labels:topSlots.map(s=>s.id.replace('AD-','').replace(/-/g,' ')),
+    datasets:[{label:'CTR %',data:ctrs,backgroundColor:'rgba(212,175,55,.7)',borderColor:'#D4AF37',borderWidth:1,borderRadius:4}]
+  },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#888',font:{size:10}},grid:{color:'rgba(212,175,55,.06)'}},y:{grid:{color:'rgba(212,175,55,.06)'}}}}});
+
+  const c4=new Chart(document.getElementById('chart-sources'),{type:'pie',data:{
+    labels:['搜索引擎','直接访问','社交媒体','外链引用','其他'],
+    datasets:[{data:[48,22,15,11,4],backgroundColor:['#D4AF37','#27AE60','#2980B9','#8E44AD','#7F8C8D'],borderColor:'#181818',borderWidth:2}]
+  },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#aaa',padding:8,font:{size:11}}}}}});
+
+  analyticsCharts=[c1,c2,c3,c4];
+}
+
+// ═══════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════
+function openModal(title,body,actions){
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-body').innerHTML=body;
+  document.getElementById('modal-footer').innerHTML=actions.map(a=>`<button class="btn ${a.class}" onclick="${a.action}">${a.label}</button>`).join('');
+  document.getElementById('modal-overlay').classList.add('active');
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('active');}
+document.getElementById('modal-overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+function showToast(msg,type='info'){
+  const icons={success:'✓',error:'✗',info:'ℹ'};
+  const t=document.getElementById('toast-container');
+  const el=document.createElement('div');
+  el.className='toast '+type;
+  el.innerHTML=`<span>${icons[type]||'•'}</span><span>${msg}</span>`;
+  t.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s';setTimeout(()=>el.remove(),300);},3000);
+}
+
+// ═══════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function toggleMobileMenu(){
+  const m=document.getElementById('mobile-nav');
+  m.style.display=m.style.display==='block'?'none':'block';
+}
+
+// Update admin clock
+setInterval(()=>{
+  const el=document.getElementById('admin-datetime');
+  if(el)el.textContent=new Date().toLocaleString('zh-CN');
+},1000);
+
+// Enter key on login
+document.getElementById('login-password').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+State.init();
+
+// Show age modal if not verified
+if(!localStorage.getItem('bm_age_verified')){
+  document.getElementById('age-modal').classList.add('active');
+}
+
+// Navigate based on hash or default
+const hash=window.location.hash.replace('#','');
+if(hash&&['home','blackjack','slots','baccarat','texas','admin-login','admin-dashboard','admin-channels','admin-articles','admin-ads','admin-analytics'].includes(hash)){
+  navigateTo(hash);
+}else{
+  navigateTo('home');
+}
+
+window.addEventListener('hashchange',()=>{
+  const h=window.location.hash.replace('#','');
+  if(h)navigateTo(h);
+});
+</script>
+</body>
+</html>
